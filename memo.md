@@ -8,6 +8,10 @@
 
 [pystaRubiconObjcSandBox/playground/modulesBootstrap/memo.md | GitHub](https://github.com/pome-ta/pystaRubiconObjcSandBox/blob/27ec5078d5e321ab476cb6c86fcf6cec1a8407f0/playground/modulesBootstrap/memo.md?plain=1#L1)
 
+## サンプルに差分ありか？
+
+[UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/TextViewController](https://github.com/pome-ta/pystaUIKitCatalogChallenge/commit/6d4c9fce6e8d002f1dfa4fc57eaf929d9e32dabc#diff-c0424057c156b32af8087fb8d3b3b866fbcd0f44986b69d6e5550dd11a5b10a0)
+
 # 📝 2025/04/06
 
 ## 挙動確認のために、サンプルをビルド
