@@ -1,3 +1,13 @@
+# 📝 2026/12/12
+
+## 改良版として再出発
+
+`NSDiffableDataSourceSectionSnapshot` の実装見通しが立ったので。
+
+事前調査やら、下準備。
+
+[pystaRubiconObjcSandBox/playground/modulesBootstrap/memo.md | GitHub](https://github.com/pome-ta/pystaRubiconObjcSandBox/blob/27ec5078d5e321ab476cb6c86fcf6cec1a8407f0/playground/modulesBootstrap/memo.md?plain=1#L1)
+
 # 📝 2025/04/06
 
 ## 挙動確認のために、サンプルをビルド
@@ -8,11 +18,9 @@
 - `toobar` の挙動確認
 - サンプルリンクが2種あった気がするから差分も見てみる
 
-
 ## サンプル先調査。。。
 
 Google 検索結果での確認。なのでどれが最新か？といった部分は不明
-
 
 - `Views and controls` ツリー
   - [UIKit Catalog: Creating and Customizing Views and Controls | Apple Developer Documentation](https://developer.apple.com/documentation/uikit/mac_catalyst/uikit_catalog_creating_and_customizing_views_and_controls?language=objc)
@@ -22,8 +30,6 @@ Google 検索結果での確認。なのでどれが最新か？といった部�
 
 - `Mac Catalyst` ツリー
   - [UIKit Catalog: Creating and customizing views and controls | Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uikit-catalog-creating-and-customizing-views-and-controls?language=objc)
-
-
 
 `.git` があったので、確認できた。
 
@@ -40,10 +46,7 @@ Google 検索結果での確認。なのでどれが最新か？といった部�
 - `OutlineViewController.swift`
   - `NotificationCenter.default.addObserver` がちょっと変わってる(50行あたり)
 
-
-
 まるっと、`Mac Catalyst` ツリーにリポジトリ参照も変えていく。。。
-
 
 ## XCode ビルド
 
@@ -61,9 +64,6 @@ warning: (arm64)
 
 - コードの書き換えをメモせんとあかんな
 
-
-
-
 # 📝 2025/04/04
 
 ## `self.navigationController.setToolbarHidden_animated_` で落ちる
@@ -77,8 +77,6 @@ a-shell だと、close 時に落ちる。(`dealloc` が呼ばれてないみた�
 大元のUINavigationController ではなく、ViewController 上に新規のUINavigationController を生成してつけることでクラッシュが防げるか？
 
 土台はできたみたいだが、アイテム関係がうまく表示されていないかもしれない
-
-
 
 # 📝 2025/03/28
 
@@ -99,7 +97,6 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
   - リードオンリーものに上書きしてた
     - しかし、なぜ初動はいけるのか🤔
 
-
 # 📝 2025/02/27
 
 ## `FontPickerViewController`
@@ -107,13 +104,11 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
 - picker ってclose ボタン反応しないでいいんだっけ?
 - `UIFontDescriptorSymbolicTraits.classModernSerifs` 周りの確認
 
-
 ## `ProgressViewController`
 
 - `dealloc` 挙動
   - 多分コード的に呼ばれてない？
 - `at` でいいかな？`NSString` の方が良い？
-
 
 # 📝 2025/02/24
 
@@ -124,7 +119,6 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
 - `alertController.popoverPresentationController` のif
 - `loadView` の扱い方
   - property 関係を定義する？
-
 
 ## `ButtonViewController` 検証
 
@@ -147,7 +141,6 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
   - まとめて表示させる時に確認
   - a-Shell では、`viewWillDisappear:` 時だと落ちる
 
-
 ## `PageControlViewController`
 
 - 書き方ガバガバなので、あとで直す
@@ -159,12 +152,9 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
   - まとめて表示させる時に確認
   - a-Shell では、`viewWillDisappear:` 時だと落ちる
 
-
-
 # 📝 2025/02/23
 
 ## 一ヶ月もモヤモヤ調査していたのか？
-
 
 ああ、恐ろしい。。。
 
@@ -174,7 +164,6 @@ a-shell だと落ちる。何かのインスタンスがダメっぽい
   - 違う原因かと思い、メモリの状態確認や、window やscene の方調べたりしちゃった
     - `animation` のやつは、ほかの`View` の指示もあるから、混じってるっぽいね
 
-
 ## `enumerations.py` の`dataclass` 問題。。。
 
 Python の新し目のモジュールとして、便利そう！と気軽に導入したけども
@@ -182,13 +171,10 @@ Python の新し目のモジュールとして、便利そう！と気軽に導�
 
 基本をclass して`enum` を使うかー。くらいでいいのかしら？
 
-
 ## とりあえず、コード綺麗に
 
 - base としているものを先に整える
 - base 終えたら、もうmain にマージするかー
-
-
 
 # 📝 2025/01/23
 
@@ -203,19 +189,17 @@ Python の新し目のモジュールとして、便利そう！と気軽に導�
 
 - とはいえ、Apple のサンプルコードに寄せた方が良いよね。。。
 
-
 # 📝 2025/01/17
 
 ## とりま
 
 一通りの実装終わり、次は
 
-  - コード整頓
-  - rubicon を0.50 へアプデ
-    - 画面遷移で落ちるから、検証が必要
-  - この`memo.md` のできてない所の回答？
-  - 繰り返し使用してる所のモジュール化
-
+- コード整頓
+- rubicon を0.50 へアプデ
+  - 画面遷移で落ちるから、検証が必要
+- この`memo.md` のできてない所の回答？
+- 繰り返し使用してる所のモジュール化
 
 # 📝 2025/01/16
 
@@ -225,11 +209,7 @@ https://docs.google.com/spreadsheets/d/1T89HXVPCAcrjSLCM0LQtge9vifG3Hhu-VwMGDD1P
 
 良い感じにまとめられればいいけども。。。
 
-
 なお、要素が25以上あったのでアドカレで書くなら、要素数編集の検討必要あり。
-
-
-
 
 # 📝 2025/01/12
 
@@ -243,7 +223,6 @@ https://docs.google.com/spreadsheets/d/1T89HXVPCAcrjSLCM0LQtge9vifG3Hhu-VwMGDD1P
 
 enumerations のように、ファイルを作るか
 
-
 # 📝 2025/01/08
 
 ## `UIImagePickerController` の`mediaTypes`
@@ -252,16 +231,13 @@ enumerations のように、ファイルを作るか
 
 文字列を直でええのか？
 
-
 # 📝 2025/01/01
 
 ## `UIToolbar` をどこで、こねくり回すか？
 
 [【Swift】UIToolbar 0->1](https://zenn.dev/yoshitakaaa/scraps/899c58cce9af71)
 
-
 # 📝 2024/12/30
-
 
 ## xcode とiPhone を繋げてBildとログ確認
 
@@ -336,7 +312,6 @@ systemWhiteColor
 systemYellowColor
 ```
 
-
 # 📝 2024/12/21
 
 ## `TextView`
@@ -351,29 +326,20 @@ systemYellowColor
   - どの属性に色をつける？
     - サンプルコードとして、直接指定はしていないので、こっちもその方針でいきたい
 
-
 # 📝 2024/12/18
 
 readme に、進捗状況を記載するお気持ち
 
 サンプルのコードと、実装との対比。実装時のメモやペンディングしている状況についてもメモをしていきたい。
 
-
-
 markdown でのtable レイアウトは、携帯閲覧だと地獄。他の方法で良い感じにまとめたい。
 スプレッドシートと連動させて、吐き出したりしてみる？
 
-
 とりあえず、実装終えたら考えるか
-
-
-
-
 
 # 📝 2024/11/12
 
 ## `UITextField` の`UITextInputTraits` ？
-
 
 - `autocorrectionType`
 - `returnKeyType`
@@ -382,21 +348,13 @@ markdown でのtable レイアウトは、携帯閲覧だと地獄。他の方�
 
 [Instance properties defined by protocol on superclass are not autodiscovered · Issue #96 · beeware/rubicon-objc](https://github.com/beeware/rubicon-objc/issues/96)
 
-
 > Hm, it seems like calls to `keyboardType` are handled dynamically. The `keyboardType` property does exist on `UITextField`, but there is no `keyboardType` method. Instead, `UITextField` overrides `forwardingTargetForSelector:`. When called with `SEL("keyboardType")` as an argument, it returns a `UITextInputTraits` object, which does have a statically provided `keyboardType` method. (The `UITextInputTraits` here is a class, apparently undocumented, and not the protocol of the same name.)
-
 
 m、`keyboardType` への呼び出しが動的に処理されるようです。 `keyboardType` プロパティは`UITextField` に存在しますが、`keyboardType` メソッドはありません。代わりに、`UITextField` が `forwardingTargetForSelector:` をオーバーライドします。引数として `SEL("keyboardType")` を指定して呼び出すと、静的に提供される `keyboardType` メソッドを持つ `UITextInputTraits` オブジェクトが返されます。 (ここでの `UITextInputTraits` は明らかに文書化されていないクラスであり、同じ名前のプロトコルではありません。)
 
-
-
-
 > When calling a method with Rubicon using Python method call syntax, the method is looked up on the class (in the attribute access) and then called later (when the `ObjCBoundMethod` object is called). This doesn't work for dynamic methods, since they don't exist on the class. On the other hand, `send_message` uses `objc_msgSend` and friends to send a method call to the object directly, which triggers the whole dynamic method call process.
 
-
 Python メソッド呼び出し構文を使用して Rubicon でメソッドを呼び出す場合、メソッドは (属性アクセスで) クラスで検索され、後で (`ObjCBoundMethod` オブジェクトが呼び出されたときに) 呼び出されます。動的メソッドはクラスに存在しないため、これは機能しません。一方、`send_message` は、`objc_msgSend` とその仲間を使用してメソッド呼び出しをオブジェクトに直接送信し、動的メソッド呼び出しプロセス全体をトリガーします。
-
-
 
 ### 結果
 
@@ -406,20 +364,15 @@ Python メソッド呼び出し構文を使用して Rubicon でメソ�
 
 [UITextFieldのshouldChangeCharactersInRange:replacementString:は使えない子かもしれない #iOS - Qiita](https://qiita.com/macneko/items/073015cdf8b303a536ca)
 
-
-
-
 # 📝 2024/11/08
 
 ## `UISwitch` の`tintColor`
 
 変わってない気がする、、、ペンディング
 
-
 # 📝 2024/11/07
 
 ## `UISwitch` のStoryboard
-
 
 `horizontalHuggingPriority` `verticalHuggingPriority`
 
@@ -428,7 +381,6 @@ Python メソッド呼び出し構文を使用して Rubicon でメソ�
 # 📝 2024/11/04
 
 ## `sliderViewController` のStoryboard
-
 
 ```
 <constraint firstItem="lhN-5T-HKR" firstAttribute="leading" secondItem="VfF-ru-LCc" secondAttribute="leading" constant="20" symbolic="YES" id="QnE-iU-5Qj"/>
@@ -442,9 +394,7 @@ Python メソッド呼び出し構文を使用して Rubicon でメソ�
 
 とりあえず、`symbolic` 気にせずに数値入れていく
 
-
 ## `BaseTableViewController` のオーバーライド
-
 
 ```python
   @objc_method
@@ -472,10 +422,7 @@ Python メソッド呼び出し構文を使用して Rubicon でメソ�
 
 親の`init` で、ゴニョゴニョするのが少々面倒な気がしてるため
 
-
-
 # 📝 2024/10/31
-
 
 ## `segmentedControlViewController`の`configureTintedSegmentedControl_`
 
@@ -483,19 +430,14 @@ Python メソッド呼び出し構文を使用して Rubicon でメソ�
 segmentedControl.selectedSegmentTintColor = UIColor(named: "tinted_segmented_control")!
 ```
 
-
 `UIColor(named: "tinted_segmented_control")` と、bundle（？）
 から、呼び出す場面あり
 
-
 `.bundle` は、ビルドしてから生成される？かもなので、どうやって取得するか、、、
-
 
 [CFBundleとNSBundle [のふ処|NOFUDOKORO]](https://nofu.jp/wiki/translation/adc/cocoa/foundation/introduction_to_dynamically_loading_code/0400_cfbundle)
 
-
 どうなんやろ、、、
-
 
 とりま、
 
@@ -503,23 +445,19 @@ segmentedControl.selectedSegmentTintColor = UIColor(named: "tinted_segmented_con
 
 から、無理矢理こねくり回して、処理させるか？
 
-
-
 ### 落ちる
 
 ```python
 color_named = UIColor.alloc().initWithRed_green_blue_alpha_(*_srgb)
 ```
+
 ```python
 color_named = UIColor.colorWithRed_green_blue_alpha_(*_srgb)
 ```
 
 `alloc().init()` すると、要素書き換え（`_style`）したら落ちる
 
-
-
 `autorelease` しても、落ちたので`alloc().init()` では呼ばないようにする
-
 
 # 📝 2024/10/29
 
@@ -532,7 +470,6 @@ color_named = UIColor.colorWithRed_green_blue_alpha_(*_srgb)
 buttom の時と同じようにする
 
 tableView で並べていくため
-
 
 # 📝 2024/10/26
 

@@ -1,0 +1,11 @@
+{
+  "editor.tabSize": 2,
+  "[python]": {
+    "editor.defaultFormatter": "eeyore.yapf"
+  },
+  "yapf.args": [
+    "--style",
+    "{based_on_style = pep8, indent_width = 2, continuation_indent_width = 2, use_tabs = false}"
+  ],
+  "python.terminal.useEnvFile": true
+}
