@@ -426,15 +426,15 @@ class OutlineViewController(UIViewController):
         ),
       ]
 
-      # if traitCollection.userInterfaceIdiom != .mac {
-      # UIStepper class is not supported when running Mac Catalyst apps in the Mac idiom.
-      stepperItem = OutlineItem.alloc().initWithTitle(
-        localizedString('SteppersTitle'),
-        imageName=None,
-        storyboardName=StepperViewController,
-        subitems=None,
-      )
-      controlsSubItems.append(stepperItem)
+      if self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiom.mac:
+        # Mac Catalyst アプリを Mac スタイルで実行する場合、UIStepper クラスはサポートされていません
+        stepperItem = OutlineItem.alloc().initWithTitle(
+          localizedString('SteppersTitle'),
+          imageName=None,
+          storyboardName=StepperViewController,
+          subitems=None,
+        )
+        controlsSubItems.append(stepperItem)
 
       return OutlineItem.alloc().initWithTitle(
         localizedString('Controls'),
@@ -471,19 +471,20 @@ class OutlineViewController(UIViewController):
         ),
       ]
 
-      #if traitCollection.userInterfaceIdiom != .mac {
-      # UIPickerView class is not supported when running Mac Catalyst apps in the Mac idiom.
-      # To use a picker in macOS, use UIButton with changesSelectionAsPrimaryAction set to "true".
-      pickerViewItem = OutlineItem.alloc().initWithTitle(
-        localizedString('PickerViewTitle'),
-        imageName=None,
-        storyboardName=PickerViewController,
-        subitems=None,
-      )
-      pickerSubItems.append(pickerViewItem)
+      if self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiom.mac:
+        # Mac Catalyst アプリを Mac スタイルで実行する場合、UIPickerView クラスはサポートされていません
+        # macOSでピッカーを使用するには、changesSelectionAsPrimaryAction を「true」に設定した UIButton を使用します
+        pickerViewItem = OutlineItem.alloc().initWithTitle(
+          localizedString('PickerViewTitle'),
+          imageName=None,
+          storyboardName=PickerViewController,
+          subitems=None,
+        )
+        pickerSubItems.append(pickerViewItem)
+
       return OutlineItem.alloc().initWithTitle(
         localizedString('Pickers'),
-        imageName='ist.bullet',
+        imageName='list.bullet',
         storyboardName=None,
         subitems=pickerSubItems,
       )
