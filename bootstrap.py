@@ -6,6 +6,8 @@ __all__: list[str] = [
   '_setup',
 ]
 
+_sys.dont_write_bytecode = True  # todo: Pyto の`__pycache__` 生成制御
+
 _SRC_DIR_NAME = 'catalogApp'  # todo: 要書き換え（project 構成に依る）
 _MODULES_DIR_NAME = 'pystaRubiconModules'
 
