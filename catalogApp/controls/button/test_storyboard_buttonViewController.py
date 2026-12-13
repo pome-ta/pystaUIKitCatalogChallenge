@@ -208,8 +208,8 @@ def main() -> None:
   table_style = UITableViewStyle.grouped
 
   main_vc = TestButtonViewController.alloc().initWithStyle_(table_style)
-  _title = NSStringFromClass(TestButtonViewController)
-  main_vc.navigationItem.title = _title
+  # _title = NSStringFromClass(TestButtonViewController)
+  # main_vc.navigationItem.title = _title
 
   #presentation_style = UIModalPresentationStyle.fullScreen
   presentation_style = UIModalPresentationStyle.pageSheet
@@ -228,4 +228,3 @@ if __name__ == '__main__':
   except Exception as e:
     print('--- collect: error')
     print(f'{e}')
-
