@@ -153,7 +153,7 @@ class OutlineItem(NSObject):
 
     return self
 
-
+# todo: `extension` するか要検討
 class OutlineViewController(UIViewController):
 
   dataSource: UICollectionViewDiffableDataSource = objc_property()
