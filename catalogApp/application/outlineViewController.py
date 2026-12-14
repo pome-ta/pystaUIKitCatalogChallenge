@@ -218,7 +218,7 @@ class OutlineViewController(UIViewController):
       'viewDidLoad',
       restype=None,
     )
-    #print(f'\t{NSStringFromClass(__class__)}: viewDidLoad')
+    print(f'\t{NSStringFromClass(__class__)}: viewDidLoad')
     # --- Navigation
     self.navigationItem.title = NSStringFromClass(__class__)
 
@@ -301,7 +301,7 @@ class OutlineViewController(UIViewController):
         ctypes.c_bool,
       ],
     )
-    #print(f'\t{NSStringFromClass(__class__)}: viewDidDisappear_')
+    print(f'\t{NSStringFromClass(__class__)}: viewDidDisappear_')
 
   @objc_method
   def didReceiveMemoryWarning(self) -> None:

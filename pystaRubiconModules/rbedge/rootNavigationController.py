@@ -28,7 +28,8 @@ class RootNavigationController(UINavigationController):
   def dealloc(self) -> None:
     # xxx: 呼ばない-> `send_super(__class__, self, 'dealloc')`
     #print(f'- {NSStringFromClass(__class__)}: dealloc')
-    loop.call_soon(loop.stop)
+    loop.call_soon_threadsafe(loop.stop)
+    #pass
 
   @objc_method
   def loadView(self) -> None:

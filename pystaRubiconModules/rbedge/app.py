@@ -27,7 +27,7 @@ UIApplication = ObjCClass('UIApplication')
 
 class App(NSObject):
 
-  viewController = objc_property(weak=True)
+  viewController = objc_property()
   navigationClass = objc_property()
   sharedViewController = objc_property()
 
