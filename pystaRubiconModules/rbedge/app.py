@@ -27,14 +27,14 @@ UIApplication = ObjCClass('UIApplication')
 
 class App(NSObject):
 
-  viewController = objc_property()
+  viewController = objc_property(weak=True)
   navigationClass = objc_property()
   sharedViewController = objc_property()
 
   @objc_method
   def dealloc(self) -> None:
     # xxx: 呼ばない-> `send_super(__class__, self, 'dealloc')`
-    #print(f'- {NSStringFromClass(__class__)}: dealloc')
+    print(f'- {NSStringFromClass(__class__)}: dealloc')
     pass
 
   @objc_method
