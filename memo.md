@@ -1,3 +1,14 @@
+# 📝 2026/12/14
+
+## Pythonista3、a-Shell とPythonIDE、Pyto の挙動の違い
+
+
+`print` ログがPyto とかは出ない。
+もしかしたら、v3.13 とv3.15 の違いかも？
+
+
+
+
 
 # 📝 2026/12/13
 
@@ -19,7 +30,20 @@ sys.dont_write_bytecode = True  # todo: Pyto の`__pycache__` 生成制御
 
 
 
+## `bootstrap.py` に追加
 
+`import rbedge` を取り敢えず呼んでおく。
+
+
+```python
+ObjCClass.auto_rename = True
+ObjCProtocol.auto_rename = True
+```
+
+これをやっておきたい。
+
+
+実行経由的に、`rbedge` を呼ぶ前に、class で何かする場面が発生するので、2回目以降がエラーとなる
 
 
 
