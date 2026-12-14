@@ -2,11 +2,7 @@
 from pathlib import Path as _Path
 import sys as _sys
 
-__all__: list[str] = [
-  '_setup',
-]
-
-_sys.dont_write_bytecode = True  # todo: Pyto の`__pycache__` 生成制御
+__all__: list[str] = []
 
 _SRC_DIR_NAME = 'catalogApp'  # todo: 要書き換え（project 構成に依る）
 _MODULES_DIR_NAME = 'pystaRubiconModules'
@@ -31,6 +27,12 @@ def _setup(root_dir: _Path = ROOT_DIR) -> None:
     *_target_paths,
     *(p for p in _sys.path if p not in target_set),
   ]
+
+  try:
+    # `#ObjCClass.auto_rename = True` `ObjCProtocol.auto_rename = True` 対応
+    import rbedge
+  except ModuleNotFoundError as e:
+    print(f'{e}')
 
 
 _setup()
