@@ -348,7 +348,6 @@ class OutlineViewController(UIViewController):
 
       # iPadでは、UIButtonsに対してUIPointerInteractionが適用されます
       if self.navigationController.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.pad:
-        # xxx: `buttonItems.append(contentsOf:` と、`ontrolsSubItems.append(` の違いはなんだ？
         buttonItems.extend([
           OutlineItem.alloc().initWithTitle(
             localizedString('PointerInteractionButtonsTitle'),
