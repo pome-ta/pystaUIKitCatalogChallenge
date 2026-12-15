@@ -22,6 +22,7 @@ from enum import Enum
 from pyrubicon.objc import (
   ObjCClass,
   ObjCInstance,
+  ObjCProtocol,
   objc_method,
   objc_property,
   NSObject,
@@ -89,6 +90,7 @@ UIFont = ObjCClass('UIFont')
 UIImage = ObjCClass('UIImage')
 
 UICollectionView = ObjCClass('UICollectionView')
+UICollectionViewDelegate = ObjCProtocol('UICollectionViewDelegate')
 # --- configureCollectionView
 UICollectionLayoutListConfiguration = ObjCClass(
   'UICollectionLayoutListConfiguration')
@@ -752,7 +754,12 @@ class ExtensionUICollectionViewDiffableDataSource:
 
 
 # MARK: - UICollectionViewDelegate
-@extension_of(OutlineViewController)
+@extension_of(
+  OutlineViewController,
+  protocols=[
+    UICollectionViewDelegate,
+  ],
+)
 class ExtensionUICollectionViewDelegate:
 
   @objc_method
