@@ -42,7 +42,7 @@ from objc_frameworks.UIKit import (
   UIUserInterfaceIdiom,  # .UIDevice
 )
 
-from rbedge.extension import add_extension
+from rbedge.extension import extension_of
 
 from py_utils.localizableStrings import localizedString
 
@@ -595,7 +595,11 @@ class OutlineViewController(UIViewController):
       pickersOutlineItem,
     ]
 
-  # MARK: - UICollectionViewDiffableDataSource
+
+# MARK: - UICollectionViewDiffableDataSource
+@extension_of(OutlineViewController)
+class ExtensionUICollectionViewDiffableDataSource:
+
   @objc_method
   def configureCollectionView(self) -> None:
     collectionView = UICollectionView.alloc().initWithFrame(
@@ -746,7 +750,11 @@ class OutlineViewController(UIViewController):
 
     return snapshot
 
-  # MARK: - UICollectionViewDelegate
+
+# MARK: - UICollectionViewDelegate
+@extension_of(OutlineViewController)
+class ExtensionUICollectionViewDelegate:
+
   @objc_method
   def splitViewWantsToShowDetail(self) -> bool:
     if (splitViewController := self.splitViewController) is not None:

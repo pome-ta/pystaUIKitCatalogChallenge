@@ -7,7 +7,42 @@
 もしかしたら、v3.13 とv3.15 の違いかも？
 
 
+## extension
 
+### 現状
+
+`rbedge.extension` としてるやつは、先に宣言してないといけないから、使えないな、、、
+
+何かして改変できるんか？
+
+
+### 解決策？
+
+`extension_of` と、デコレーターする対象を反転してみた。
+同一ファイル内なら、こちらかも
+
+```python
+def extension_of(
+    objc_class: ObjCClass,
+    *,
+    protocols: tuple[ObjCProtocol, ...] = (),
+) -> Callable[[E], E]:
+  """拡張クラスのメソッドと、指定した protocol を本体クラスに登録する。"""
+
+  def decorator(extension_class: E) -> E:
+    register_methods(extension_class, objc_class)
+
+    for protocol in protocols:
+      if objc_class.conformsToProtocol_(protocol):
+        continue
+
+      if not libobjc.class_addProtocol(objc_class, protocol):
+        raise RuntimeError(f'Failed to adopt protocol {protocol.name}')
+
+    return extension_class
+
+  return decorator
+```
 
 
 # 📝 2026/12/13
