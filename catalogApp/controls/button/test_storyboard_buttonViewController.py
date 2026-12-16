@@ -1,6 +1,6 @@
 if __name__ == '__main__':
   try:  # bootstrap for boilerplate to configure local modules
-    import bootstrap
+    import bootstrap  # noqa: F401
 
   except ModuleNotFoundError as e:
     if (_TARGET_NAME := e.name) != 'bootstrap':
@@ -33,7 +33,7 @@ try:  # `-m` 実行
 except ImportError:  # 単体実行
   from storyboard_buttonViewController import prototypes as test_prototypes
 
-from rbedge import pdbr
+#from rbedge import pdbr
 
 UITableViewController = ObjCClass('UITableViewController')
 UITableViewCell = ObjCClass('UITableViewCell')

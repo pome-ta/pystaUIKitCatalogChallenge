@@ -20,7 +20,7 @@ from pyrubicon.objc.api import NSString  # use in Annotations
 
 from objc_frameworks.Foundation import NSStringFromClass
 
-from rbedge import pdbr
+#from rbedge import pdbr
 
 __all__: list[str] = [
   'CaseElement',

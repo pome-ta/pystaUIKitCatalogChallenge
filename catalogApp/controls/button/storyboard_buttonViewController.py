@@ -10,7 +10,7 @@ from py_utils.add_prototype_decorator import (
 )
 from py_utils.storyboard_prototype import PrototypeTableViewCell
 
-from rbedge import pdbr
+#from rbedge import pdbr
 
 __all__: list[str] = [
   'prototypes',

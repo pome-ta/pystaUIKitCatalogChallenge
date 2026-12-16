@@ -1,6 +1,6 @@
 if __name__ == '__main__':
   try:  # bootstrap for boilerplate to configure local modules
-    import bootstrap
+    import bootstrap  # noqa: F401
 
   except ModuleNotFoundError as e:
     if (_TARGET_NAME := e.name) != 'bootstrap':
@@ -31,7 +31,7 @@ from objc_frameworks.Foundation import NSStringFromClass
 from controls.button.buttonViewController import ButtonViewController
 from application.outlineViewController import OutlineViewController
 
-from rbedge import pdbr
+#from rbedge import pdbr
 
 __all__: list[str] = [
   'main',
