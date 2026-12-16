@@ -74,6 +74,14 @@ __all__: list[str] = [
 
 NSProcessInfo = ObjCClass('NSProcessInfo')
 
+# todo: `if #available(iOS 15, *)`
+is_available: bool = lambda majorVersion, minorVersion=0, patchVersion=0: NSProcessInfo.processInfo.isOperatingSystemAtLeastVersion_(
+  NSOperatingSystemVersion(
+    majorVersion,
+    minorVersion,
+    patchVersion,
+  ))
+
 
 # 各ボタンのテーブルビューセルに対するセル識別子
 class ButtonKind(Enum):
@@ -183,6 +191,10 @@ class ButtonViewController(BaseTableViewController):
         configHandlerName='configureStyleGrayButton:',
       ),
     ])
+
+    if is_available(15):
+      # これらのボタンスタイルは、iOS 15以降で利用可能
+      pass
 
   @objc_method
   def viewWillAppear_(self, animated: bool) -> None:
