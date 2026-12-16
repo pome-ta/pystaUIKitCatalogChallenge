@@ -29,6 +29,28 @@ class NSOperatingSystemVersion(Structure):
 
 `?` で探してしまうと、似た構造体のフィールドが同じフィールド名となってしまう。
 
+### とりあえず
+
+```python
+_version_getter = _process_info_class._cache_property_accessor(
+  'operatingSystemVersion')
+_version_getter.restype = NSOperatingSystemVersion
+```
+
+モジュール内で処理して渡すことに。
+
+
+`NSProcessInfo = ObjCClass('NSProcessInfo')` よりも先にimport 処理をする
+
+```python
+from objc_frameworks.Foundation.NSProcessInfo import (
+  NSOperatingSystemVersion,
+  NSProcessInfo,
+)
+
+NSProcessInfo = ObjCClass('NSProcessInfo')
+```
+
 
 ## `objc_frameworks/` として
 
