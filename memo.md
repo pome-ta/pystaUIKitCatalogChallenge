@@ -1,3 +1,42 @@
+# 📝 2026/12/16
+
+
+## `NSProcessInfo.processInfo.operatingSystemVersion` の`.majorVersion` など
+
+
+`.objc.types._Anonymous` となり`v.field_0` 等の呼び出しとなる
+
+
+### 仮
+
+```python
+from ctypes import Structure
+
+from pyrubicon.objc.runtime import with_preferred_encoding
+from pyrubicon.objc import NSInteger  # types
+
+
+@with_preferred_encoding(b'{?=qqq}')
+class NSOperatingSystemVersion(Structure):
+  _fields_ = [
+    ('majorVersion', NSInteger),
+    ('minorVersion', NSInteger),
+    ('patchVersion', NSInteger),
+  ]
+
+
+```
+
+`?` で探してしまうと、似た構造体のフィールドが同じフィールド名となってしまう。
+
+
+## `objc_frameworks/` として
+
+（曖昧な記憶だが）呼び出し名称は、Objective-C ではなくSwift に揃える？
+
+
+
+
 # 📝 2026/12/14
 
 ## Pythonista3、a-Shell とPythonIDE、Pyto の挙動の違い

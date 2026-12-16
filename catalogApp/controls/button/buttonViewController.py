@@ -45,9 +45,14 @@ from pyrubicon.objc import (
   send_super,
   objc_id,
 )  # runtime
+
 from pyrubicon.objc import NSInteger  # types  # use in Annotations
 
 from objc_frameworks.Foundation import NSStringFromClass
+from objc_frameworks.Foundation.NSProcessInfo import (
+  NSOperatingSystemVersion,
+  NSProcessInfo,
+)
 
 from rbedge.extension import add_extension
 
@@ -66,6 +71,8 @@ from rbedge import pdbr
 __all__: list[str] = [
   'ButtonViewController',
 ]
+
+NSProcessInfo = ObjCClass('NSProcessInfo')
 
 
 # 各ボタンのテーブルビューセルに対するセル識別子
@@ -149,7 +156,7 @@ class ButtonViewController(BaseTableViewController):
     #print(f'\t{NSStringFromClass(__class__)}: viewDidLoad')
     # --- Navigation
     self.navigationItem.title = NSStringFromClass(__class__)
-    
+
     # --- table: register
     [
       self.tableView.registerClass(
