@@ -32,7 +32,7 @@ from .UIListContentTextProperties import UIListContentTextAlignment
 from .UICollectionLayoutList import UICollectionLayoutListAppearance
 from .UICellAccessory import UICellAccessoryOutlineDisclosureStyle
 from .UIInterface import UIUserInterfaceSizeClass
-from .UIButtonConfiguration import UIButtonConfigurationCornerStyle
+from .UIButtonConfiguration import UIButtonConfigurationCornerStyle, UIButtonConfigurationSize
 from .UIImage import UIImageRenderingMode
 from .UISplitViewController import UISplitViewControllerBackgroundStyle
 from .UIBehavioralStyle import UIBehavioralStyle

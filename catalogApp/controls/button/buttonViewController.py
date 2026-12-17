@@ -188,7 +188,11 @@ class ButtonViewController(BaseTableViewController):
         cellID=ButtonKind.buttonDetailDisclosure.value,
         configHandlerName='configureSystemDetailDisclosureButton:',
       ),
-      # AddContactTitle, buttonSystemAddContact
+      CaseElement.alloc().initWithTitle(
+        localizedString('AddContactTitle'),
+        cellID=ButtonKind.buttonSystemAddContact.value,
+        configHandlerName='configureSystemContactAddButton:',
+      ),
       CaseElement.alloc().initWithTitle(
         localizedString('CloseTitle'),
         cellID=ButtonKind.buttonClose.value,
@@ -210,6 +214,15 @@ class ButtonViewController(BaseTableViewController):
           cellID=ButtonKind.buttonStyleTinted.value,
           configHandlerName='configureStyleTintedButton:',
         ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('FilledTitle'),
+          cellID=ButtonKind.buttonStyleFilled.value,
+          configHandlerName='configureStyleFilledButton:',
+        ),
+
+
+
+
       ])
 
   @objc_method
