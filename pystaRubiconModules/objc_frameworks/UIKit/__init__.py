@@ -35,3 +35,4 @@ from .UIInterface import UIUserInterfaceSizeClass
 from .UIButtonConfiguration import UIButtonConfigurationCornerStyle
 from .UIImage import UIImageRenderingMode
 from .UISplitViewController import UISplitViewControllerBackgroundStyle
+from .UIBehavioralStyle import UIBehavioralStyle

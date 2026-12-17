@@ -239,7 +239,7 @@ class ButtonMultiTitle(PrototypeTableViewCell):
 
 
 @add_prototype('buttonSystem')
-class ButtonSymbol(PrototypeTableViewCell):
+class ButtonSystem(PrototypeTableViewCell):
 
   @objc_method
   def dealloc(self) -> None:
@@ -629,3 +629,4 @@ class ButtonCornerStyle(PrototypeTableViewCell):
 
     # --- layout
     self.addSubviewWithLayout_(button)
+

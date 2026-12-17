@@ -173,28 +173,40 @@ class ButtonViewController(BaseTableViewController):
       ) for prototype in test_prototypes
     ]
 
+
+
     # --- View
-    self.testCells.addObjectsFromArray_([
+    self.testCells = list[CaseElement]()
+    self.testCells.extend([
       CaseElement.alloc().initWithTitle(
-        localizedString('AddContactTitle'),
-        cellID=ButtonKind.buttonSystemAddContact.value,
-        configHandlerName='configureSystemContactAddButton:',
+        localizedString('DefaultTitle'),
+        cellID=ButtonKind.buttonSystem.value,
+        configHandlerName='configureSystemTextButton:',
       ),
       CaseElement.alloc().initWithTitle(
         localizedString('DetailDisclosureTitle'),
         cellID=ButtonKind.buttonDetailDisclosure.value,
         configHandlerName='configureSystemDetailDisclosureButton:',
       ),
+      # AddContactTitle, buttonSystemAddContact
       CaseElement.alloc().initWithTitle(
-        localizedString('GrayTitle'),
-        cellID=ButtonKind.buttonStyleGray.value,
-        configHandlerName='configureStyleGrayButton:',
+        localizedString('CloseTitle'),
+        cellID=ButtonKind.buttonClose.value,
+        configHandlerName='configureCloseButton:',
       ),
     ])
 
     if is_available(15):
       # これらのボタンスタイルは、iOS 15以降で利用可能
-      pass
+      self.testCells.extend([
+        
+        CaseElement.alloc().initWithTitle(
+          localizedString('GrayTitle'),
+          cellID=ButtonKind.buttonStyleGray.value,
+          configHandlerName='configureStyleGrayButton:',
+        ),
+        
+      ])
 
   @objc_method
   def viewWillAppear_(self, animated: bool) -> None:
