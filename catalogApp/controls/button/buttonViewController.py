@@ -173,8 +173,6 @@ class ButtonViewController(BaseTableViewController):
       ) for prototype in test_prototypes
     ]
 
-
-
     # --- View
     self.testCells = list[CaseElement]()
     self.testCells.extend([
@@ -203,7 +201,6 @@ class ButtonViewController(BaseTableViewController):
     if is_available(15):
       # これらのボタンスタイルは、iOS 15以降で利用可能
       self.testCells.extend([
-        
         CaseElement.alloc().initWithTitle(
           localizedString('GrayTitle'),
           cellID=ButtonKind.buttonStyleGray.value,
@@ -219,11 +216,22 @@ class ButtonViewController(BaseTableViewController):
           cellID=ButtonKind.buttonStyleFilled.value,
           configHandlerName='configureStyleFilledButton:',
         ),
-
-
-
-
       ])
+    self.testCells.extend([
+      CaseElement.alloc().initWithTitle(
+        localizedString('ImageTitle'),
+        cellID=ButtonKind.buttonImage.value,
+        configHandlerName='configureImageButton:',
+      ),
+    ])
+    # todo: 簡易テスト
+    self.testCells = [
+      CaseElement.alloc().initWithTitle(
+        localizedString('ImageTitle'),
+        cellID=ButtonKind.buttonImage.value,
+        configHandlerName='configureImageButton:',
+      ),
+    ]
 
   @objc_method
   def viewWillAppear_(self, animated: bool) -> None:

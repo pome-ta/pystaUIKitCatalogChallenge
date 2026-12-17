@@ -20,8 +20,13 @@ from objc_frameworks.UIKit import (
   UIControlState,
   UIUserInterfaceIdiom,  # .UIDevice
   UIBehavioralStyle,  # .UIBehavioralStyle
+  UIImageRenderingMode,  # .UIImage
   UIButtonConfigurationSize,  # .UIButtonConfiguration
   UIButtonConfigurationCornerStyle,
+)
+from objc_frameworks.Foundation.NSProcessInfo import (
+  NSOperatingSystemVersion,
+  NSProcessInfo,
 )
 
 from py_utils.localizableStrings import localizedString
@@ -38,6 +43,16 @@ UIColor = ObjCClass('UIColor')
 UIImage = ObjCClass('UIImage')
 
 UIAction = ObjCClass('UIAction')
+
+NSProcessInfo = ObjCClass('NSProcessInfo')
+
+# todo: `if #available(iOS 15, *)`
+is_available: bool = lambda majorVersion, minorVersion=0, patchVersion=0: NSProcessInfo.processInfo.isOperatingSystemAtLeastVersion_(
+  NSOperatingSystemVersion(
+    majorVersion,
+    minorVersion,
+    patchVersion,
+  ))
 
 
 class ButtonViewControllerConfigs:
@@ -117,9 +132,10 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
+    systemRed = UIColor.systemRedColor()
     # 以下を実行すると、ボタンのタイトルが赤色になり、背景色がより薄い赤色になります
-    config.baseBackgroundColor = UIColor.systemRedColor()
-    config.baseForegroundColor = UIColor.systemRedColor()
+    config.baseBackgroundColor = systemRed
+    config.baseForegroundColor = systemRed
     button.configuration = config
 
     title = localizedString('Button')
@@ -156,6 +172,57 @@ class ButtonViewControllerConfigs:
       UIControlEvents.touchUpInside,
     )
 
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureCornerStyleButton_(self, button) -> None:
+    # iOSとmacOSで外観を統一するには:
+    #   Mac Catalystで色調調整を機能させるには、UIBehavioralStyleを「.pad」として指定してください。
+    #   macOS 12以降(Mac Catalyst 15.0以降)で利用可能です。
+    #  iOSとmacOSで外観を統一する必要があるコントロールには、これを使用してください。
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    config = UIButtonConfiguration.grayButtonConfiguration()
+    config.cornerStyle = UIButtonConfigurationCornerStyle.capsule
+    button.configuration = config
+
+    title = localizedString('Button')
+    state = UIControlState.normal
+    button.setTitle_forState_(title, state)
+
+    button.toolTip = localizedString('CapsuleStyleButtonToolTipTitle')
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  @objc_method
+  def configureImageButton_(self, button) -> None:
+    # コードでこのボタンを作成するには、`UIButton.init(type: .system)` を使用できます。
+    # ボタンの画像の色をtint color に設定します。
+
+    if (image := UIImage.systemImageNamed_('xmark')):
+      renderingMode = UIImageRenderingMode.alwaysOriginal
+      imageButtonNormalImage = image.imageWithTintColor(
+        UIColor.systemPurpleColor(),
+        renderingMode=renderingMode,
+      )
+      state = UIControlState.normal
+      button.setImage_forState_(imageButtonNormalImage, state)
+
+    # このボタンのタイトルは単なる画像であるため、アクセシビリティラベルを追加してください。
+    button.accessibilityLabel = localizedString('X')
+    if is_available(15):
+      button.toolTip = localizedString('XButtonToolTipTitle')
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
   @objc_method
@@ -173,7 +240,7 @@ class ButtonViewControllerConfigs:
   def configureAddToCartButton_(self, button) -> None:
     config = UIButtonConfiguration.filledButtonConfiguration()
     config.buttonSize = UIButtonConfigurationSize.large
-    config.image = UIImage.systemImageNamed('cart.fill')
+    config.image = UIImage.systemImageNamed_('cart.fill')
     config.title = 'Add to Cart'
     config.cornerStyle = UIButtonConfigurationCornerStyle.capsule
     config.baseBackgroundColor = UIColor.systemTealColor()
