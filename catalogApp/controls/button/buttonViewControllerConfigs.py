@@ -26,6 +26,7 @@ __all__: list[str] = [
 ]
 
 UIButtonConfiguration = ObjCClass('UIButtonConfiguration')
+UIColor = ObjCClass('UIColor')
 
 
 class ButtonViewControllerConfigs:
@@ -103,7 +104,24 @@ class ButtonViewControllerConfigs:
     #   macOS 12以降(Mac Catalyst 15.0以降)で利用可能です。
     #  iOSとmacOSで外観を統一する必要があるコントロールには、これを使用してください。
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
-      pass
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    # 以下を実行すると、ボタンのタイトルが赤色になり、背景色がより薄い赤色になります
+    config.baseBackgroundColor = UIColor.systemRedColor()
+    config.baseForegroundColor = UIColor.systemRedColor()
+    button.configuration = config
+
+    title = localizedString('Button')
+    state = UIControlState.normal
+    button.setTitle_forState_(title, state)
+
+    button.toolTip = localizedString('TintedStyleButtonToolTipTitle')
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
 
   # MARK: - Button Actions
   @objc_method

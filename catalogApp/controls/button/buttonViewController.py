@@ -205,7 +205,11 @@ class ButtonViewController(BaseTableViewController):
           cellID=ButtonKind.buttonStyleGray.value,
           configHandlerName='configureStyleGrayButton:',
         ),
-        
+        CaseElement.alloc().initWithTitle(
+          localizedString('TintedTitle'),
+          cellID=ButtonKind.buttonStyleTinted.value,
+          configHandlerName='configureStyleTintedButton:',
+        ),
       ])
 
   @objc_method
