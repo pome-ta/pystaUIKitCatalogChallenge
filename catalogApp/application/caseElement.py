@@ -39,7 +39,7 @@ class CaseElement(NSObject):
   @objc_method
   def dealloc(self) -> None:
     # xxx: 呼ばない-> `send_super(__class__, self, 'dealloc')`
-    print(f'\t\t- {NSStringFromClass(__class__)}: dealloc')
+    print(f'\t\t\t- {NSStringFromClass(__class__)}: dealloc')
     pass
 
   @objc_method
