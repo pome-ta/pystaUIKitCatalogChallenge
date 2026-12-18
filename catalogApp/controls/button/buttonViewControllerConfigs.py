@@ -8,7 +8,9 @@ Configuration functions for all the UIButtons found in ButtonViewController.
 """
 
 from pyrubicon.objc import (
+  at,
   Block,
+  NSDictionary,
   ObjCClass,
   ObjCInstance,
   objc_method,
@@ -222,6 +224,12 @@ class ButtonViewControllerConfigs:
       SEL('buttonClicked:'),
       UIControlEvents.touchUpInside,
     )
+
+  @objc_method
+  def configureAttributedTextSystemButton_(self, button) -> None:
+    buttonTitle = localizedString('Button')
+    # ボタンの通常状態のタイトルを設定します
+    
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
