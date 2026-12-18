@@ -8,4 +8,5 @@ from .NSProcessInfo import (
   NSProcessInfo,
   NSProcessInfoThermalState,
 )
+from .NSAttributedString import NSAttributedStringKey
 
