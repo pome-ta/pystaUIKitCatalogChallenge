@@ -24,6 +24,7 @@ from objc_frameworks.UIKit import (
   UIBehavioralStyle,  # .UIBehavioralStyle
   UIImageRenderingMode,  # .UIImage
   NSUnderlineStyle,  # .NSAttributedString
+  UIFontTextStyle,  # .UIFontDescriptor
   UIButtonConfigurationSize,  # .UIButtonConfiguration
   UIButtonConfigurationCornerStyle,
 )
@@ -272,6 +273,22 @@ class ButtonViewControllerConfigs:
       SEL('buttonClicked:'),
       UIControlEvents.touchUpInside,
     )
+
+  @objc_method
+  def configureSymbolButton_(self, button) -> None:
+    buttonImage = UIImage.systemImageNamed('person')
+    
+    if is_available(15):
+      # iOS 15 では、UIButtonConfiguration を使用して画像を設定してください
+      buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+      buttonConfig.image = buttonImage
+      button.configuration = buttonConfig
+      button.toolTip = localizedString('PersonButtonToolTipTitle')
+    else:
+      button.setImage_forState_(buttonImage, UIControlState.normal)
+      
+    
+      
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
