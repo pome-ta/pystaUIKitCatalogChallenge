@@ -140,7 +140,11 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
-    systemRed = UIColor.systemRedColor()
+    # systemRed = UIColor.systemRedColor()
+    try:
+      systemRed = UIColor.systemRedColor()
+    except TypeError as e:
+      systemRed = UIColor.systemRedColor
     # 以下を実行すると、ボタンのタイトルが赤色になり、背景色がより薄い赤色になります
     config.baseBackgroundColor = systemRed
     config.baseForegroundColor = systemRed
@@ -164,7 +168,12 @@ class ButtonViewControllerConfigs:
     # ここで特に設定すべきことはありません。すべてstoryboard で済んでいます
     config = UIButtonConfiguration.filledButtonConfiguration()
     #config.background.backgroundColor = UIColor.systemRedColor()
-    config.baseBackgroundColor = UIColor.systemRedColor()
+    try:
+      systemRed = UIColor.systemRedColor()
+    except TypeError as e:
+      systemRed = UIColor.systemRedColor
+
+    config.baseBackgroundColor = systemRed
 
     button.configuration = config
 
@@ -213,8 +222,12 @@ class ButtonViewControllerConfigs:
 
     if (image := UIImage.systemImageNamed_('xmark')):
       renderingMode = UIImageRenderingMode.alwaysOriginal
+      try:
+        systemPurple = UIColor.systemPurpleColor()
+      except TypeError as e:
+        systemPurple = UIColor.systemPurpleColor
       imageButtonNormalImage = image.imageWithTintColor(
-        UIColor.systemPurpleColor(),
+        systemPurple,
         renderingMode=renderingMode,
       )
       state = UIControlState.normal
@@ -252,9 +265,14 @@ class ButtonViewControllerConfigs:
     )
 
     # ボタンのハイライト状態時のタイトルを設定します(なお、これは Mac Catalyst ではサポートされていません)
+    try:
+      systemGreen = UIColor.systemGreenColor()
+    except TypeError as e:
+      systemGreen = UIColor.systemGreenColor
+
     highlightedTitleAttributes = at({
       NSAttributedStringKey.foregroundColor:
-      UIColor.systemGreenColor(),
+      systemGreen,
       NSAttributedStringKey.strikethroughStyle:
       NSUnderlineStyle.thick,
     })
@@ -277,7 +295,7 @@ class ButtonViewControllerConfigs:
   @objc_method
   def configureSymbolButton_(self, button) -> None:
     buttonImage = UIImage.systemImageNamed('person')
-    
+
     if is_available(15):
       # iOS 15 では、UIButtonConfiguration を使用して画像を設定してください
       buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
@@ -286,9 +304,6 @@ class ButtonViewControllerConfigs:
       button.toolTip = localizedString('PersonButtonToolTipTitle')
     else:
       button.setImage_forState_(buttonImage, UIControlState.normal)
-      
-    
-      
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
@@ -310,7 +325,13 @@ class ButtonViewControllerConfigs:
     config.image = UIImage.systemImageNamed_('cart.fill')
     config.title = 'Add to Cart'
     config.cornerStyle = UIButtonConfigurationCornerStyle.capsule
-    config.baseBackgroundColor = UIColor.systemTealColor()
+
+    try:
+      systemTeal = UIColor.systemTealColor()
+    except TypeError as e:
+      systemTeal = UIColor.systemTealColor
+
+    config.baseBackgroundColor = systemTeal
     button.configuration = config
 
     button.toolTip = ''  # The value will be determined in its delegate. > 値はデリゲート内で決定されます。
@@ -335,4 +356,3 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
-

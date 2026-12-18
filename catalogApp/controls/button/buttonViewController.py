@@ -175,6 +175,7 @@ class ButtonViewController(BaseTableViewController):
 
     # --- View
     self.testCells = list[CaseElement]()
+
     self.testCells.extend([
       CaseElement.alloc().initWithTitle(
         localizedString('DefaultTitle'),
@@ -217,6 +218,7 @@ class ButtonViewController(BaseTableViewController):
           configHandlerName='configureStyleFilledButton:',
         ),
       ])
+
     self.testCells.extend([
       CaseElement.alloc().initWithTitle(
         localizedString('ImageTitle'),
@@ -228,9 +230,8 @@ class ButtonViewController(BaseTableViewController):
         cellID=ButtonKind.buttonAttrText.value,
         configHandlerName='configureAttributedTextSystemButton:',
       ),
-      
-      
     ])
+
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
@@ -332,4 +333,3 @@ if __name__ == '__main__':
   except Exception as e:
     print('--- collect: error')
     print(f'{e}')
-
