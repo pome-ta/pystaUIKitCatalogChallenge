@@ -1,3 +1,35 @@
+# 📝 2026/12/18
+
+
+## `objc_frameworks/UIKit/constants.py` の返し方
+
+
+```python
+from pyrubicon.objc import objc_const, ObjCInstance  # api
+from pyrubicon.objc.runtime import load_library
+
+framework = load_library('UIKit')
+
+
+def _get_const(global_variable_name) -> ObjCInstance:
+  return objc_const(framework, global_variable_name)
+
+```
+
+`ObjCInstance` を返してるが、全体的に文字列返しちゃっていいのか？
+
+```python
+class NSAttributedStringKey:
+  backgroundColor: str = _get_const('NSBackgroundColorAttributeName')
+  baselineOffset: str = _get_const('NSBaselineOffsetAttributeName')
+```
+
+
+あ、それかここでキャストか、、、
+
+
+
+
 # 📝 2026/12/17
 
 

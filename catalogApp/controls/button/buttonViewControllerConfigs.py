@@ -23,8 +23,12 @@ from objc_frameworks.UIKit import (
   UIUserInterfaceIdiom,  # .UIDevice
   UIBehavioralStyle,  # .UIBehavioralStyle
   UIImageRenderingMode,  # .UIImage
+  NSUnderlineStyle,  # .NSAttributedString
   UIButtonConfigurationSize,  # .UIButtonConfiguration
   UIButtonConfigurationCornerStyle,
+)
+from objc_frameworks.Foundation import (
+  NSAttributedStringKey,  # .NSAttributedString
 )
 from objc_frameworks.Foundation.NSProcessInfo import (
   NSOperatingSystemVersion,
@@ -43,6 +47,7 @@ UIButtonConfiguration = ObjCClass('UIButtonConfiguration')
 
 UIColor = ObjCClass('UIColor')
 UIImage = ObjCClass('UIImage')
+NSAttributedString = ObjCClass('NSAttributedString')
 
 UIAction = ObjCClass('UIAction')
 
@@ -228,8 +233,45 @@ class ButtonViewControllerConfigs:
   @objc_method
   def configureAttributedTextSystemButton_(self, button) -> None:
     buttonTitle = localizedString('Button')
+
     # ボタンの通常状態のタイトルを設定します
-    
+    normalTitleAttributes = at({
+      NSAttributedStringKey.strikethroughStyle:
+      NSUnderlineStyle.single,
+    })
+    normalAttributedTitle = NSAttributedString.alloc().initWithString(
+      buttonTitle,
+      attributes=normalTitleAttributes,
+    )
+
+    normal = UIControlState.normal
+    button.setAttributedTitle_forState_(
+      normalAttributedTitle,
+      normal,
+    )
+
+    # ボタンのハイライト状態時のタイトルを設定します(なお、これは Mac Catalyst ではサポートされていません)
+    highlightedTitleAttributes = at({
+      NSAttributedStringKey.foregroundColor:
+      UIColor.systemGreenColor(),
+      NSAttributedStringKey.strikethroughStyle:
+      NSUnderlineStyle.thick,
+    })
+    highlightedAttributedTitle = NSAttributedString.alloc().initWithString(
+      buttonTitle,
+      attributes=highlightedTitleAttributes,
+    )
+
+    highlighted = UIControlState.highlighted
+    button.setAttributedTitle_forState_(
+      highlightedAttributedTitle,
+      highlighted,
+    )
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)

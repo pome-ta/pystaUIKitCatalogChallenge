@@ -36,3 +36,5 @@ from .UIButtonConfiguration import UIButtonConfigurationCornerStyle, UIButtonCon
 from .UIImage import UIImageRenderingMode
 from .UISplitViewController import UISplitViewControllerBackgroundStyle
 from .UIBehavioralStyle import UIBehavioralStyle
+from .NSAttributedString import NSUnderlineStyle
+

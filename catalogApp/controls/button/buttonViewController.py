@@ -223,13 +223,20 @@ class ButtonViewController(BaseTableViewController):
         cellID=ButtonKind.buttonImage.value,
         configHandlerName='configureImageButton:',
       ),
+      CaseElement.alloc().initWithTitle(
+        localizedString('AttributedStringTitle'),
+        cellID=ButtonKind.buttonAttrText.value,
+        configHandlerName='configureAttributedTextSystemButton:',
+      ),
+      
+      
     ])
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
-        localizedString('ImageTitle'),
-        cellID=ButtonKind.buttonImage.value,
-        configHandlerName='configureImageButton:',
+        localizedString('AttributedStringTitle'),
+        cellID=ButtonKind.buttonAttrText.value,
+        configHandlerName='configureAttributedTextSystemButton:',
       ),
     ]
 
