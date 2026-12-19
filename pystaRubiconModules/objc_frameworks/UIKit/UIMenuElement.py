@@ -1,4 +1,4 @@
-from enum import IntFlag
+from enum import IntFlag, IntEnum
 
 
 class UIMenuElementAttributes(IntFlag):
@@ -16,3 +16,13 @@ class UIMenuElementAttributes(IntFlag):
   #[doc(alias = "UIMenuElementAttributesKeepsMenuPresented")]
   keepsMenuPresented = 1 << 3
 
+
+# ref: [UIMenuElementState | Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uimenuelementstate?language=objc)
+class UIMenuElementState(IntEnum):
+  # [UIMenuElement.rs - source](https://docs.rs/objc2-ui-kit/latest/src/objc2_ui_kit/generated/UIMenuElement.rs.html#15-22)
+  #[doc(alias = "UIMenuElementStateOff")]
+  off = 0
+  #[doc(alias = "UIMenuElementStateOn")]
+  on = 1
+  #[doc(alias = "UIMenuElementStateMixed")]
+  mixed = 2

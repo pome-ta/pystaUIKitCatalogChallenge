@@ -25,6 +25,8 @@ from objc_frameworks.UIKit import (
   UIImageRenderingMode,  # .UIImage
   NSUnderlineStyle,  # .NSAttributedString
   UIFontTextStyle,  # .UIFontDescriptor
+  UIImageSymbolScale, # .UIImageSymbolConfiguration
+  NSDirectionalRectEdge,  # .UIGeometry
   UIButtonConfigurationSize,  # .UIButtonConfiguration
   UIButtonConfigurationCornerStyle,
 )

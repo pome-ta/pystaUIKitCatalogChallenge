@@ -1,5 +1,5 @@
 from .UIBarButtonItem import UIBarButtonSystemItem, UIBarButtonItemStyle
-from .UIGeometry import UIRectEdge
+from .UIGeometry import UIRectEdge, NSDirectionalRectEdge
 from .UISceneDefinitions import UISceneActivationState
 from .UIViewController import UIModalPresentationStyle
 from .UIOrientation import UIDeviceOrientation, UIInterfaceOrientation
@@ -25,7 +25,8 @@ from .UIWindow import (
   UIKeyboardCenterEndUserInfoKey,
   UIKeyboardBoundsUserInfoKey,
 )
-from .UIMenuElement import UIMenuElementAttributes
+from .UIMenu import UIMenuOptions
+from .UIMenuElement import UIMenuElementAttributes, UIMenuElementState
 from .UIButton import UIButtonType
 from .UITableView import UITableViewStyle
 from .UIListContentTextProperties import UIListContentTextAlignment
@@ -34,7 +35,12 @@ from .UICellAccessory import UICellAccessoryOutlineDisclosureStyle
 from .UIInterface import UIUserInterfaceSizeClass
 from .UIButtonConfiguration import UIButtonConfigurationCornerStyle, UIButtonConfigurationSize
 from .UIImage import UIImageRenderingMode
-from .UISplitViewController import UISplitViewControllerBackgroundStyle
+from .UISplitViewController import (
+  UISplitViewControllerDisplayMode,
+  UISplitViewControllerBackgroundStyle,
+  UISplitViewControllerStyle,
+  UISplitViewControllerColumn,
+)
 from .UIBehavioralStyle import UIBehavioralStyle
 from .NSAttributedString import NSUnderlineStyle
-
+from .UIImageSymbolConfiguration import UIImageSymbolScale

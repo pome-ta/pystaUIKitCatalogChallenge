@@ -1,8 +1,39 @@
+# 📝 2026/12/19
+
+## 過去の、`rbedge/enumerations.py` や`rbedge/globalVariables.py` 、`rbedge/functions.py`
+
+mac 上の作業で一括で入れ終えてしまうか。
+
+- [rbedge/enumerations.py at stable · pome-ta/pystaUIKitCatalogChallenge · GitHub](https://github.com/pome-ta/pystaUIKitCatalogChallenge/blob/stable/rbedge/enumerations.py)
+- [rbedge/globalVariables.py at stable · pome-ta/pystaUIKitCatalogChallenge · GitHub](https://github.com/pome-ta/pystaUIKitCatalogChallenge/blob/stable/rbedge/globalVariables.py)
+- [rbedge/functions.py at stable · pome-ta/pystaUIKitCatalogChallenge · GitHub](https://github.com/pome-ta/pystaUIKitCatalogChallenge/blob/stable/rbedge/functions.py)
+
+今回からmodule 化している。前に実装済みの内容重複探し面倒かもな。。。。
+
+※ Git Worktree を一瞬考えたけど、携帯環境でまだ実施できないので、過去ブランチをzip で取ってきてVSCode のワークスペーステーマを変えることで、混乱を防ぐ作戦
+
+### 作業手順
+
+検索タブで、含めるファイルに`./pystaRubiconModules/objc_frameworks` として検索。
+
+どっちかで探す
+
+- [objc2_ui_kit - Rust](https://docs.rs/objc2-ui-kit/latest/objc2_ui_kit/)
+- [objc2_foundation - Rust](https://docs.rs/objc2-foundation/latest/objc2_foundation/)
+
+### ん？
+
+`pystaRubiconModules/objc_frameworks/UIKit/UIWindow.py`
+
+ここも
+
+> `objc_frameworks/UIKit/constants.py` の返し方
+
+この問題ありそうやな
+
 # 📝 2026/12/18
 
-
 ## `objc_frameworks/UIKit/constants.py` の返し方
-
 
 ```python
 from pyrubicon.objc import objc_const, ObjCInstance  # api
@@ -24,31 +55,42 @@ class NSAttributedStringKey:
   baselineOffset: str = _get_const('NSBaselineOffsetAttributeName')
 ```
 
-
 あ、それかここでキャストか、、、
-
-
-
 
 # 📝 2026/12/17
 
-
 ## `UIColor` 呼び出し
-
 
 プロパティで呼び出しするのが望ましい。
 
 とはいえ、`ObjCInstance` か、`ObjCBoundMethod` は判断できるようにしないとか、、、
 
+### こんな感じ？
+
+```python
+getUIColor = lambda _c: _c if isinstance(_c, ObjCInstance) else _c()
+
+```
+
+```python
+    try:
+      systemRed = UIColor.systemRedColor()
+    except TypeError as e:
+      systemRed = UIColor.systemRedColor
+
+    config.baseBackgroundColor = systemRed
+```
+
+### mac 環境とiOS 環境
+
+iOS では呼べるけど、mac だとダメな場合に関しては、iPad として？mac 上の特殊な事例として？
+何か調査せんとあかんけど、とりあえず、`try` で書いちゃうか
 
 # 📝 2026/12/16
 
-
 ## `NSProcessInfo.processInfo.operatingSystemVersion` の`.majorVersion` など
 
-
 `.objc.types._Anonymous` となり`v.field_0` 等の呼び出しとなる
-
 
 ### 仮
 
@@ -82,7 +124,6 @@ _version_getter.restype = NSOperatingSystemVersion
 
 モジュール内で処理して渡すことに。
 
-
 `NSProcessInfo = ObjCClass('NSProcessInfo')` よりも先にimport 処理をする
 
 ```python
@@ -94,22 +135,16 @@ from objc_frameworks.Foundation.NSProcessInfo import (
 NSProcessInfo = ObjCClass('NSProcessInfo')
 ```
 
-
 ## `objc_frameworks/` として
 
 （曖昧な記憶だが）呼び出し名称は、Objective-C ではなくSwift に揃える？
-
-
-
 
 # 📝 2026/12/14
 
 ## Pythonista3、a-Shell とPythonIDE、Pyto の挙動の違い
 
-
 `print` ログがPyto とかは出ない。
 もしかしたら、v3.13 とv3.15 の違いかも？
-
 
 ## extension
 
@@ -118,7 +153,6 @@ NSProcessInfo = ObjCClass('NSProcessInfo')
 `rbedge.extension` としてるやつは、先に宣言してないといけないから、使えないな、、、
 
 何かして改変できるんか？
-
 
 ### 解決策？
 
@@ -148,13 +182,11 @@ def extension_of(
   return decorator
 ```
 
-
 # 📝 2026/12/13
 
 ## Storyboard
 
 まとめていい感じに書きたいけど、結局個別で書くことになるかな。。。
-
 
 ## Pyto の`__pycache__` 生成
 
@@ -166,13 +198,9 @@ sys.dont_write_bytecode = True  # todo: Pyto の`__pycache__` 生成制御
 
 これ入れるなら、`bootstrap.py` だけど、それだと実行先は生成されちゃう、、、ボイラープレートには書きたくないな、、、
 
-
-
-
 ## `bootstrap.py` に追加
 
 `import rbedge` を取り敢えず呼んでおく。
-
 
 ```python
 ObjCClass.auto_rename = True
@@ -181,10 +209,7 @@ ObjCProtocol.auto_rename = True
 
 これをやっておきたい。
 
-
 実行経由的に、`rbedge` を呼ぶ前に、class で何かする場面が発生するので、2回目以降がエラーとなる
-
-
 
 # 📝 2026/12/12
 
