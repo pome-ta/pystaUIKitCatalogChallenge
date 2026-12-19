@@ -25,7 +25,7 @@ from objc_frameworks.UIKit import (
   UIImageRenderingMode,  # .UIImage
   NSUnderlineStyle,  # .NSAttributedString
   UIFontTextStyle,  # .UIFontDescriptor
-  UIImageSymbolScale, # .UIImageSymbolConfiguration
+  UIImageSymbolScale,  # .UIImageSymbolConfiguration
   NSDirectionalRectEdge,  # .UIGeometry
   UIButtonConfigurationSize,  # .UIButtonConfiguration
   UIButtonConfigurationCornerStyle,
@@ -46,14 +46,6 @@ __all__: list[str] = [
   'ButtonViewControllerConfigs',
 ]
 
-UIButtonConfiguration = ObjCClass('UIButtonConfiguration')
-
-UIColor = ObjCClass('UIColor')
-UIImage = ObjCClass('UIImage')
-NSAttributedString = ObjCClass('NSAttributedString')
-
-UIAction = ObjCClass('UIAction')
-
 NSProcessInfo = ObjCClass('NSProcessInfo')
 
 # todo: `if #available(iOS 15, *)`
@@ -63,6 +55,14 @@ is_available: bool = lambda majorVersion, minorVersion=0, patchVersion=0: NSProc
     minorVersion,
     patchVersion,
   ))
+
+UIButtonConfiguration = ObjCClass('UIButtonConfiguration')
+UIColor = ObjCClass('UIColor')
+UIImage = ObjCClass('UIImage')
+NSAttributedString = ObjCClass('NSAttributedString')
+UIImageSymbolConfiguration = ObjCClass('UIImageSymbolConfiguration')
+
+UIAction = ObjCClass('UIAction')
 
 
 class ButtonViewControllerConfigs:
@@ -296,7 +296,7 @@ class ButtonViewControllerConfigs:
 
   @objc_method
   def configureSymbolButton_(self, button) -> None:
-    buttonImage = UIImage.systemImageNamed('person')
+    buttonImage = UIImage.systemImageNamed_('person')
 
     if is_available(15):
       # iOS 15 では、UIButtonConfiguration を使用して画像を設定してください
@@ -306,6 +306,81 @@ class ButtonViewControllerConfigs:
       button.toolTip = localizedString('PersonButtonToolTipTitle')
     else:
       button.setImage_forState_(buttonImage, UIControlState.normal)
+
+    config = UIImageSymbolConfiguration.configurationWithTextStyle(
+      UIFontTextStyle.body,
+      scale=UIImageSymbolScale.large,
+    )
+    button.setPreferredSymbolConfiguration(
+      config,
+      forImageInState=UIControlState.normal,
+    )
+    # このボタンのタイトルは単なる画像であるため、アクセシビリティラベルを追加してください
+    button.accessibilityLabel = localizedString('Person')
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  @objc_method
+  def configureLargeSymbolButton_(self, button) -> None:
+    buttonImage = UIImage.systemImageNamed_('person')
+
+    if is_available(15):
+      # iOS 15 では、UIButtonConfiguration を使用してサイズを変更してください
+      buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+      buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
+        UIFontTextStyle.largeTitle)
+      buttonConfig.image = buttonImage
+      button.configuration = buttonConfig
+    else:
+      button.setImage_forState_(buttonImage, UIControlState.normal)
+
+    # このボタンのタイトルは単なる画像であるため、アクセシビリティラベルを追加してください
+    button.accessibilityLabel = localizedString('Person')
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  @objc_method
+  def configureSymbolTextButton_(self, button) -> None:
+    # タイトルの左側に画像が入ったボタン
+    buttonImage = UIImage.systemImageNamed_('person')
+
+    if is_available(15):
+      # UIButtonConfiguration を使用して画像を設定します。
+      buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+      # シンボル画像のサイズを、タイトルのフォントサイズに合わせて設定してください
+      buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
+        UIFontTextStyle.body)
+      buttonConfig.image = buttonImage
+
+      button.configuration = buttonConfig
+    else:
+      button.setImage_forState_(buttonImage, UIControlState.normal)
+      # シンボル画像のサイズを、タイトルのフォントサイズに合わせて設定してください
+      config = UIImageSymbolConfiguration.configurationWithTextStyle(
+        UIFontTextStyle.body,
+        scale=UIImageSymbolScale.small,
+      )
+      button.setPreferredSymbolConfiguration(
+        config,
+        forImageInState=UIControlState.normal,
+      )
+
+    # ボタンのタイトルとフォントを設定します
+    button.setTitle_forState_(localizedString('Person'), UIControlState.normal)
+    button.titleLabel.font = UIFont.preferredFontForTextStyle_(
+      UIFontTextStyle.body)
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
@@ -358,3 +433,4 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
+
