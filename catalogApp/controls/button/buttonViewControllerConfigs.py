@@ -61,8 +61,10 @@ UIColor = ObjCClass('UIColor')
 UIImage = ObjCClass('UIImage')
 NSAttributedString = ObjCClass('NSAttributedString')
 UIImageSymbolConfiguration = ObjCClass('UIImageSymbolConfiguration')
+UIFont = ObjCClass('UIFont')
 
 UIAction = ObjCClass('UIAction')
+UIButton = ObjCClass('UIButton')  # use in Annotations
 
 
 class ButtonViewControllerConfigs:
@@ -382,6 +384,100 @@ class ButtonViewControllerConfigs:
       UIControlEvents.touchUpInside,
     )
 
+  @objc_method
+  def configureTextSymbolButton_(self, button) -> None:
+    # タイトルの右側に画像付きのボタン
+    buttonImage = UIImage.systemImageNamed_('person')
+
+    if is_available(15):
+      # UIButtonConfiguration を使用して画像を設定します
+      buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+
+      # シンボル画像のサイズを、タイトルのフォントサイズに合わせて設定してください
+      buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
+        UIFontTextStyle.body)
+
+      buttonConfig.image = buttonImage
+
+      # 画像の位置をタイトルの右側に設定します
+      # /** Mac Catalyst で画像の配置を機能させるには、UIBehavioralStyle を「.pad」として指定してください
+      #   macOS 12 以降（Mac Catalyst 15.0 以降）で利用可能です
+      #   iOS と macOS で同じ外観にする必要があるコントロールにこれを使用してください
+      # */
+      if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+        button.preferredBehavioralStyle = UIBehavioralStyle.pad
+      buttonConfig.imagePlacement = NSDirectionalRectEdge.trailing
+
+      button.configuration = buttonConfig
+
+    # ボタンのタイトルとフォントを設定します
+    button.setTitle_forState_(localizedString('Person'), UIControlState.normal)
+    button.titleLabel.font = UIFont.preferredFontForTextStyle_(
+      UIFontTextStyle.body)
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureMultiTitleButton_(self, button) -> None:
+    # iOSとmacOSで外観を統一するには:
+    #   Mac CatalystでsetTitle(.highlighted)を機能させるには、UIBehavioralStyleとして「.pad」を使用してください。
+    #   macOS 12以降(Mac Catalyst 15.0以降)で利用可能です。
+    #  iOSとmacOSで外観を統一する必要があるコントロールには、これを使用してください。
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    normal = UIControlState.normal
+    highlighted = UIControlState.highlighted
+    button.setTitle_forState_(localizedString('Button'), normal)
+    button.setTitle_forState_(localizedString('Person'), highlighted)
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureToggleButton_(self, button) -> None:
+    button.changesSelectionAsPrimaryAction = True  # これにより、ボタンのスタイルが「トグルボタン」になります
+
+  @objc_method
+  def configureTitleTextButton_(self, button) -> None:
+    # Note: タイトルの色を変更できるのはiOSのみです
+    try:
+      normalColor = UIColor.systemGreenColor()
+      highlightedColor = UIColor.systemRedColor()
+    except TypeError as e:
+      normalColor = UIColor.systemGreenColor
+      highlightedColor = UIColor.systemRedColor
+
+    normalState = UIControlState.normal
+    highlightedState = UIControlState.highlighted
+
+    button.setTitleColor_forState_(normalColor, normalState)
+    button.setTitleColor_forState_(highlightedColor, highlightedState)
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  @objc_method
+  def configureBackgroundButton_(self, button) -> None:
+    # iOSとmacOSで外観を統一するには:
+    #   Mac CatalystでsetBackgroundImageを機能させるには、UIBehavioralStyleを「.pad」として指定してください。
+    #   macOS 12以降(Mac Catalyst 15.0以降)で利用可能です。
+    #  iOSとmacOSで外観を統一する必要があるコントロールには、これを使用してください。
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
   @objc_method
@@ -433,4 +529,3 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
-
