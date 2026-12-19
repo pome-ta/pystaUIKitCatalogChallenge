@@ -10,12 +10,12 @@ Configuration functions for all the UIButtons found in ButtonViewController.
 from pyrubicon.objc import (
   at,
   Block,
-  NSDictionary,
   ObjCClass,
   ObjCInstance,
   objc_method,
 )  # api
 from pyrubicon.objc import objc_id, SEL  # runtime
+from pyrubicon.objc.api import NSData
 
 from objc_frameworks.UIKit import (
   UIControlEvents,  # .UIControl
@@ -38,7 +38,10 @@ from objc_frameworks.Foundation.NSProcessInfo import (
   NSProcessInfo,
 )
 
+from rbedge.utils import nsurl
+
 from py_utils.localizableStrings import localizedString
+from py_utils.project_paths import upstream_resources_path
 
 from rbedge import pdbr
 
@@ -478,6 +481,22 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
+    displayScale = int(self.traitCollection.displayScale)
+
+    normal_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background.imageset/stepper_and_segment_background_{displayScale}x.png'
+    highlighted_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_highlighted.imageset/stepper_and_segment_background_highlighted_{displayScale}x.png'
+    disabled_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_disabled.imageset/stepper_and_segment_background_disabled_{displayScale}x.png'
+
+    def get_data(path_str: str) -> NSData:
+      full_path = upstream_resources_path(path_str).absolute()
+      return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
+
+    background = UIImage.alloc().initWithData_scale_(
+      get_data(normal_str),
+      displayScale,
+    )
+    pdbr.state(background)
+
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
   @objc_method
@@ -529,3 +548,4 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
+

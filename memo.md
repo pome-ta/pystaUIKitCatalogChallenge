@@ -57,6 +57,8 @@ class NSAttributedStringKey:
 
 あ、それかここでキャストか、、、
 
+
+
 # 📝 2026/12/17
 
 ## `UIColor` 呼び出し

@@ -235,9 +235,9 @@ class ButtonViewController(BaseTableViewController):
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
-        localizedString('AttributedStringTitle'),
-        cellID=ButtonKind.buttonAttrText.value,
-        configHandlerName='configureAttributedTextSystemButton:',
+        localizedString('BackgroundTitle'),
+        cellID=ButtonKind.buttonBackground.value,
+        configHandlerName='configureBackgroundButton:',
       ),
     ]
 
