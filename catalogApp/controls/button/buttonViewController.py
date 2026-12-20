@@ -53,6 +53,7 @@ from objc_frameworks.Foundation.NSProcessInfo import (
   NSOperatingSystemVersion,
   NSProcessInfo,
 )
+from objc_frameworks.UIKit import UIUserInterfaceIdiom  # .UIDevice
 
 from rbedge.extension import add_extension
 
@@ -217,6 +218,26 @@ class ButtonViewController(BaseTableViewController):
           cellID=ButtonKind.buttonStyleFilled.value,
           configHandlerName='configureStyleFilledButton:',
         ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('CornerStyleTitle'),
+          cellID=ButtonKind.buttonCornerStyle.value,
+          configHandlerName='configureCornerStyleButton:',
+        ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('ToggleTitle'),
+          cellID=ButtonKind.buttonToggle.value,
+          configHandlerName='configureToggleButton:',
+        ),
+      ])
+
+    if self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiom.mac:
+      # ボタンのタイトルに色が付くのはiOSのみです
+      self.testCells.extend([
+        CaseElement.alloc().initWithTitle(
+          localizedString('ButtonColorTitle'),
+          cellID=ButtonKind.buttonTitleColor.value,
+          configHandlerName='configureTitleTextButton:',
+        ),
       ])
 
     self.testCells.extend([
@@ -230,14 +251,81 @@ class ButtonViewController(BaseTableViewController):
         cellID=ButtonKind.buttonAttrText.value,
         configHandlerName='configureAttributedTextSystemButton:',
       ),
+      CaseElement.alloc().initWithTitle(
+        localizedString('SymbolTitle'),
+        cellID=ButtonKind.buttonSymbol.value,
+        configHandlerName='configureSymbolButton:',
+      ),
     ])
+
+    if is_available(15):
+      # このケースでは、iOS 15以降で利用可能なUIButtonConfigurationを使用しています
+      if self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiom.mac:
+        # 大きな画像用の UIButtonConfiguration は、iOS でのみ利用可能です
+        self.testCells.extend([
+          CaseElement.alloc().initWithTitle(
+            localizedString('LargeSymbolTitle'),
+            cellID=ButtonKind.buttonLargeSymbol.value,
+            configHandlerName='configureLargeSymbolButton:',
+          ),
+        ])
+
+    if is_available(15):
+      self.testCells.extend([
+        CaseElement.alloc().initWithTitle(
+          localizedString('StringSymbolTitle'),
+          cellID=ButtonKind.buttonTextSymbol.value,
+          configHandlerName='configureTextSymbolButton:',
+        ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('SymbolStringTitle'),
+          cellID=ButtonKind.buttonSymbolText.value,
+          configHandlerName='configureSymbolTextButton:',
+        ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('BackgroundTitle'),
+          cellID=ButtonKind.buttonBackground.value,
+          configHandlerName='configureBackgroundButton:',
+        ),
+
+        # マルチタイトルボタン：通常状態とハイライト状態のタイトル。setTitle(.highlighted) は iOS 15 以降で利用可能です
+        CaseElement.alloc().initWithTitle(
+          localizedString('MultiTitleTitle'),
+          cellID=ButtonKind.buttonMultiTitle.value,
+          configHandlerName='configureMultiTitleButton:',
+        ),
+
+        # `addToCartButton` に適用されたさまざまなボタンエフェクトは、iOS 15以降でのみ利用可能です
+        # CaseElement.alloc().initWithTitle(
+        #   localizedString('AddToCartTitle'),
+        #   cellID=ButtonKind.addToCartButton.value,
+        #   configHandlerName='configureAddToCartButton:',
+        # ),
+
+        # updateHandlers を持つ UIButtonConfiguration は、iOS 15 以降でのみ利用可能です
+        CaseElement.alloc().initWithTitle(
+          localizedString('UpdateActivityHandlerTitle'),
+          cellID=ButtonKind.buttonUpdateActivityHandler.value,
+          configHandlerName='configureUpdateActivityHandlerButton:',
+        ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('UpdateHandlerTitle'),
+          cellID=ButtonKind.buttonUpdateHandler.value,
+          configHandlerName='configureUpdateHandlerButton:',
+        ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('UpdateImageHandlerTitle'),
+          cellID=ButtonKind.buttonImageUpdateHandler.value,
+          configHandlerName='configureUpdateImageHandlerButton:',
+        ),
+      ])
 
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
-        localizedString('UpdateImageHandlerTitle'),
-        cellID=ButtonKind.buttonImageUpdateHandler.value,
-        configHandlerName='configureUpdateImageHandlerButton:',
+        localizedString('AddToCartTitle'),
+        cellID=ButtonKind.addToCartButton.value,
+        configHandlerName='configureAddToCartButton:',
       ),
     ]
 

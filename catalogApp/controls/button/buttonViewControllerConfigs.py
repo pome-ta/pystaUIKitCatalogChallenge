@@ -694,14 +694,19 @@ class ButtonViewControllerConfigs:
       btn_obj = ObjCInstance(button_ptr)
       # まずは現在のボタンの設定から始めましょう
       newConfig = btn_obj.configuration
-      
+
       if btn_obj.isSelected():
         # ボタンがクリックまたはタップされました
-        strong_self.cartItemCount.intValue
-        pass
+        newConfig.image = UIImage.systemImageNamed_(
+          'cart.fill.badge.plus'
+        ) if strong_self.cartItemCount.intValue > 0 else UIImage.systemImageNamed_(
+          'cart.badge.plus')
+        # `UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/UIKitCatalog/Base.lproj/Localizable.stringsdict` は一旦読まない
+        resultString = f'{strong_self.cartItemCount.intValue} items'
+        newConfig.subtitle = resultString
       else:
+        # ボタンがハイライト表示（押下）されたら、一時的な画像と字幕を表示します
         pass
-      
 
     # このボタンに更新が必要な際に、このハンドラが呼び出されます。
 
@@ -713,4 +718,3 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
-
