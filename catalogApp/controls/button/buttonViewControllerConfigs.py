@@ -584,7 +584,7 @@ class ButtonViewControllerConfigs:
     button.changesSelectionAsPrimaryAction = True  # これにより、トグル動作が有効になります
     button.configurationUpdateHandler = colorUpdateHandler
 
-    # このボタンのタイトルの横にアクティビティインジケーターを表示するには、iPadの動作を維持してください
+    # このボタンの視覚的なトグル状態で`baseBackgroundColor` を使用するには、iPadでの動作を維持してください
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
@@ -620,7 +620,7 @@ class ButtonViewControllerConfigs:
     button.changesSelectionAsPrimaryAction = True  # # これにより、トグル動作が有効になります
     button.configurationUpdateHandler = colorUpdateHandler
 
-    # このボタンのタイトルの横にアクティビティインジケーターを表示するには、iPadの動作を維持してください
+    # このボタンが、`updateHandler` を使用して視覚的なトグル状態に応じてアイコンを変更するようにするには、iPad での動作を維持してください
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
@@ -677,6 +677,9 @@ class ButtonViewControllerConfigs:
       )),
       UIControlEvents.touchUpInside,
     )
+    # このボタンにサブタイトルや大きなサイズを含めるには、動作スタイルを「.pad」に設定する必要があります
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
     button.changesSelectionAsPrimaryAction = True
 
