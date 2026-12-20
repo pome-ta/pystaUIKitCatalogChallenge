@@ -597,7 +597,45 @@ class ButtonViewControllerConfigs:
   # @available(iOS 15.0, *)
   @objc_method
   def configureUpdateImageHandlerButton_(self, button) -> None:
-    pass
+    # これは、ボタンの更新が必要なときに呼び出されます
+    def colorUpdateHandler(button_ptr: objc_id) -> None:
+      btn_obj = ObjCInstance(button_ptr)
+      # todo: 直接代入だと変化がないので、再代入させる
+      config = btn_obj.configuration
+      config.image = UIImage.systemImageNamed_(
+        'cart.fill') if btn_obj.isSelected() else UIImage.systemImageNamed_(
+          'cart')
+      btn_obj.configuration = config
+
+      btn_obj.toolTip = localizedString(
+        'CartFilledButtonToolTipTitle') if btn_obj.isSelected(
+        ) else localizedString('CartEmptyButtonToolTipTitle')
+
+    buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+    buttonConfig.image = UIImage.systemImageNamed('cart')
+    buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
+      UIFontTextStyle.largeTitle)
+    button.configuration = buttonConfig
+
+    button.changesSelectionAsPrimaryAction = True  # # これにより、トグル動作が有効になります
+    button.configurationUpdateHandler = colorUpdateHandler
+
+    # このボタンのタイトルの横にアクティビティインジケーターを表示するには、iPadの動作を維持してください
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    button.setTitle_forState_(
+      '',
+      UIControlState.normal,
+    )  # タイトルはなく、画像のみです
+    # button.isSelected = False  # todo: 落ちる？
+    button.setSelected_(False)
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('toggleButtonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
