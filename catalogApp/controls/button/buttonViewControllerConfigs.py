@@ -491,11 +491,35 @@ class ButtonViewControllerConfigs:
       full_path = upstream_resources_path(path_str).absolute()
       return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
 
-    background = UIImage.alloc().initWithData_scale_(
-      get_data(normal_str),
-      displayScale,
+    button.setBackgroundImage_forState_(
+      UIImage.alloc().initWithData(
+        get_data(normal_str),
+        scale=displayScale,
+      ),
+      UIControlState.normal,
     )
-    pdbr.state(background)
+
+    button.setBackgroundImage_forState_(
+      UIImage.alloc().initWithData(
+        get_data(highlighted_str),
+        scale=displayScale,
+      ),
+      UIControlState.highlighted,
+    )
+
+    button.setBackgroundImage_forState_(
+      UIImage.alloc().initWithData(
+        get_data(disabled_str),
+        scale=displayScale,
+      ),
+      UIControlState.disabled,
+    )
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
