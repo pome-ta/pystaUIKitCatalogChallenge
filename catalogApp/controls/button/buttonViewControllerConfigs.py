@@ -485,6 +485,7 @@ class ButtonViewControllerConfigs:
     highlighted_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_highlighted.imageset/stepper_and_segment_background_highlighted_{displayScale}x.png'
     disabled_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_disabled.imageset/stepper_and_segment_background_disabled_{displayScale}x.png'
 
+    # todo: `NSBundle` 参照ができないため、file path から直接読み込み
     def get_data(path_str: str) -> NSData:
       full_path = upstream_resources_path(path_str).absolute()
       return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
@@ -528,11 +529,11 @@ class ButtonViewControllerConfigs:
       """
       画像の代わりにアクティビティインジケーターを表示します。その配置は、`imagePlacement` プロパティによって制御されます
       """
-      _button = ObjCInstance(button_ptr)
+      btn_obj = ObjCInstance(button_ptr)
       # まずは現在のボタンの設定から始めましょう。
-      config = _button.configuration
-      config.showsActivityIndicator = False if _button.isSelected() else True
-      _button.configuration = config
+      config = btn_obj.configuration
+      config.showsActivityIndicator = False if btn_obj.isSelected() else True
+      btn_obj.configuration = config
 
     buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
     buttonConfig.image = UIImage.systemImageNamed_('tray')
@@ -558,6 +559,45 @@ class ButtonViewControllerConfigs:
       SEL('toggleButtonClicked:'),
       UIControlEvents.touchUpInside,
     )
+
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureUpdateHandlerButton_(self, button) -> None:
+    # これは、ボタンの更新が必要なときに呼び出されます
+    def colorUpdateHandler(button_ptr: objc_id) -> None:
+
+      try:
+        systemPink = UIColor.systemPinkColor()
+      except TypeError as e:
+        systemPink = UIColor.systemPinkColor
+
+      btn_obj = ObjCInstance(button_ptr)
+      # todo: 直接代入だと変化がないので、再代入させる
+      config = btn_obj.configuration
+      config.baseBackgroundColor = systemPink.colorWithAlphaComponent_(
+        0.4) if btn_obj.isSelected() else systemPink
+      btn_obj.configuration = config
+
+    buttonConfig = UIButtonConfiguration.filledButtonConfiguration()
+    button.configuration = buttonConfig
+
+    button.changesSelectionAsPrimaryAction = True  # これにより、トグル動作が有効になります
+    button.configurationUpdateHandler = colorUpdateHandler
+
+    # このボタンのタイトルの横にアクティビティインジケーターを表示するには、iPadの動作を維持してください
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('toggleButtonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureUpdateImageHandlerButton_(self, button) -> None:
+    pass
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
@@ -610,4 +650,3 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
-
