@@ -235,9 +235,9 @@ class ButtonViewController(BaseTableViewController):
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
-        localizedString('BackgroundTitle'),
-        cellID=ButtonKind.buttonBackground.value,
-        configHandlerName='configureBackgroundButton:',
+        localizedString('UpdateActivityHandlerTitle'),
+        cellID=ButtonKind.buttonUpdateActivityHandler.value,
+        configHandlerName='configureUpdateActivityHandlerButton:',
       ),
     ]
 

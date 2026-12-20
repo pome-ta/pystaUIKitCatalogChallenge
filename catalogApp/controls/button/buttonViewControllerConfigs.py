@@ -147,7 +147,6 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
-    # systemRed = UIColor.systemRedColor()
     try:
       systemRed = UIColor.systemRedColor()
     except TypeError as e:
@@ -174,7 +173,6 @@ class ButtonViewControllerConfigs:
   def configureStyleFilledButton_(self, button) -> None:
     # ここで特に設定すべきことはありません。すべてstoryboard で済んでいます
     config = UIButtonConfiguration.filledButtonConfiguration()
-    #config.background.backgroundColor = UIColor.systemRedColor()
     try:
       systemRed = UIColor.systemRedColor()
     except TypeError as e:
@@ -518,6 +516,46 @@ class ButtonViewControllerConfigs:
     button.addTarget_action_forControlEvents_(
       self,
       SEL('buttonClicked:'),
+      UIControlEvents.touchUpInside,
+    )
+
+  #   このボタンに更新が必要な際、このハンドラが呼び出されます
+  # @available(iOS 15.0, *)
+  @objc_method
+  def configureUpdateActivityHandlerButton_(self, button) -> None:
+
+    def activityUpdateHandler(button_ptr: objc_id) -> None:
+      """
+      画像の代わりにアクティビティインジケーターを表示します。その配置は、`imagePlacement` プロパティによって制御されます
+      """
+      _button = ObjCInstance(button_ptr)
+      # まずは現在のボタンの設定から始めましょう。
+      config = _button.configuration
+      config.showsActivityIndicator = False if _button.isSelected() else True
+      _button.configuration = config
+
+    buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
+    buttonConfig.image = UIImage.systemImageNamed_('tray')
+    buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
+      UIFontTextStyle.body)
+    button.configuration = buttonConfig
+
+    # ボタンのタイトルとフォントを設定します
+    button.setTitle_forState_(localizedString('Button'), UIControlState.normal)
+    button.titleLabel.font = UIFont.preferredFontForTextStyle_(
+      UIFontTextStyle.body)
+
+    button.changesSelectionAsPrimaryAction = True  # これにより、トグル動作が有効になります
+    # todo: `handler` を期待するので、`Block` 不要
+    button.configurationUpdateHandler = activityUpdateHandler
+
+    # このボタンのタイトルの横にアクティビティインジケーターを表示するには、iPadの動作を維持してください
+    if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
+      button.preferredBehavioralStyle = UIBehavioralStyle.pad
+
+    button.addTarget_action_forControlEvents_(
+      self,
+      SEL('toggleButtonClicked:'),
       UIControlEvents.touchUpInside,
     )
 
