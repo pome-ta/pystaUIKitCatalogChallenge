@@ -7,6 +7,8 @@ Configuration functions for all the UIButtons found in ButtonViewController.
 
 """
 
+import weakref
+
 from pyrubicon.objc import (
   at,
   Block,
@@ -612,7 +614,7 @@ class ButtonViewControllerConfigs:
         ) else localizedString('CartEmptyButtonToolTipTitle')
 
     buttonConfig = UIButtonConfiguration.plainButtonConfiguration()
-    buttonConfig.image = UIImage.systemImageNamed('cart')
+    buttonConfig.image = UIImage.systemImageNamed_('cart')
     buttonConfig.preferredSymbolConfigurationForImage = UIImageSymbolConfiguration.configurationWithTextStyle_(
       UIFontTextStyle.largeTitle)
     button.configuration = buttonConfig
@@ -652,6 +654,9 @@ class ButtonViewControllerConfigs:
   # @available(iOS 15.0, *)
   @objc_method
   def configureAddToCartButton_(self, button) -> None:
+    # todo: `[unowned self] button` 対応
+    weak_self = weakref.ref(self)
+
     config = UIButtonConfiguration.filledButtonConfiguration()
     config.buttonSize = UIButtonConfigurationSize.large
     config.image = UIImage.systemImageNamed_('cart.fill')
@@ -681,7 +686,24 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
-    button.changesSelectionAsPrimaryAction = True
+    button.changesSelectionAsPrimaryAction = True  # これにより、トグル動作が有効になります。
+
+    def configurationUpdateHandler(button_ptr: objc_id) -> None:
+      if (strong_self := weak_self()) is None:
+        return
+      btn_obj = ObjCInstance(button_ptr)
+      # まずは現在のボタンの設定から始めましょう
+      newConfig = btn_obj.configuration
+      
+      if btn_obj.isSelected():
+        # ボタンがクリックまたはタップされました
+        strong_self.cartItemCount.intValue
+        pass
+      else:
+        pass
+      
+
+    # このボタンに更新が必要な際に、このハンドラが呼び出されます。
 
   # MARK: - Button Actions
   @objc_method
@@ -691,3 +713,4 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
+
