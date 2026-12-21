@@ -1,4 +1,11 @@
+# 📝 2026/12/21
 
+
+## `ButtonViewController+Configs` まわり
+
+- なんか、Toggle がon で起動するのある
+- 高さからはみ出るのは、storyboard 側の設定確認？
+- block は、`self` 参照やhandler で期待する場合など、色々なパターンで考えられる
 
 
 # 📝 2026/12/19

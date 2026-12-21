@@ -124,7 +124,6 @@ class ButtonViewControllerConfigs:
     state = UIControlState.normal
     button.setTitle_forState_(title, state)
 
-    # xxx: `toolTip` 挙動未確認
     button.toolTip = localizedString('GrayStyleButtonToolTipTitle')
 
     button.addTarget_action_forControlEvents_(
@@ -268,12 +267,11 @@ class ButtonViewControllerConfigs:
       normal,
     )
 
-    # ボタンのハイライト状態時のタイトルを設定します(なお、これは Mac Catalyst ではサポートされていません)
     try:
       systemGreen = UIColor.systemGreenColor()
     except TypeError as e:
       systemGreen = UIColor.systemGreenColor
-
+    # ボタンのハイライト状態時のタイトルを設定します(なお、これは Mac Catalyst ではサポートされていません)
     highlightedTitleAttributes = at({
       NSAttributedStringKey.foregroundColor:
       systemGreen,
@@ -478,16 +476,19 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
+    # todo: / ** `[NSBundle mainBundle]` で参照できないため、file path から直接読み込み
+
     displayScale = int(self.traitCollection.displayScale)
 
     normal_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background.imageset/stepper_and_segment_background_{displayScale}x.png'
     highlighted_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_highlighted.imageset/stepper_and_segment_background_highlighted_{displayScale}x.png'
     disabled_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_disabled.imageset/stepper_and_segment_background_disabled_{displayScale}x.png'
 
-    # todo: `[NSBundle mainBundle]` で参照できないため、file path から直接読み込み
     def get_data(path_str: str) -> NSData:
       full_path = upstream_resources_path(path_str).absolute()
       return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
+
+    # todo: ここまで ** /
 
     button.setBackgroundImage_forState_(
       UIImage.alloc().initWithData(
@@ -623,10 +624,7 @@ class ButtonViewControllerConfigs:
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
-    button.setTitle_forState_(
-      '',
-      UIControlState.normal,
-    )  # タイトルはなく、画像のみです
+    button.setTitle_forState_('', UIControlState.normal)  # タイトルはなく、画像のみです
     # button.isSelected = False  # todo: 落ちる？
     button.setSelected_(False)
 

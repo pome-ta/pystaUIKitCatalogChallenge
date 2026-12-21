@@ -292,11 +292,11 @@ class ButtonViewController(BaseTableViewController):
         ),
 
         # `addToCartButton` に適用されたさまざまなボタンエフェクトは、iOS 15以降でのみ利用可能です
-        # CaseElement.alloc().initWithTitle(
-        #   localizedString('AddToCartTitle'),
-        #   cellID=ButtonKind.addToCartButton.value,
-        #   configHandlerName='configureAddToCartButton:',
-        # ),
+        CaseElement.alloc().initWithTitle(
+          localizedString('AddToCartTitle'),
+          cellID=ButtonKind.addToCartButton.value,
+          configHandlerName='configureAddToCartButton:',
+        ),
 
         # updateHandlers を持つ UIButtonConfiguration は、iOS 15 以降でのみ利用可能です
         CaseElement.alloc().initWithTitle(
