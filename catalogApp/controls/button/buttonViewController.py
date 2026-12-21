@@ -40,11 +40,7 @@ from pyrubicon.objc import (
   objc_method,
   objc_property,
 )  # api
-from pyrubicon.objc import (
-  SEL,
-  send_super,
-  objc_id,
-)  # runtime
+from pyrubicon.objc import send_super, objc_id  # runtime
 
 from pyrubicon.objc import NSInteger  # types  # use in Annotations
 
@@ -319,7 +315,6 @@ class ButtonViewController(BaseTableViewController):
           configHandlerName='configureUpdateImageHandlerButton:',
         ),
       ])
-
     '''
     # todo: 簡易テスト
     self.testCells = [
@@ -423,3 +418,4 @@ if __name__ == '__main__':
   except Exception as e:
     print('--- collect: error')
     print(f'{e}')
+
