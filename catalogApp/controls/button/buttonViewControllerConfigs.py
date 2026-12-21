@@ -486,7 +486,7 @@ class ButtonViewControllerConfigs:
     highlighted_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_highlighted.imageset/stepper_and_segment_background_highlighted_{displayScale}x.png'
     disabled_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_disabled.imageset/stepper_and_segment_background_disabled_{displayScale}x.png'
 
-    # todo: `NSBundle` 参照ができないため、file path から直接読み込み
+    # todo: `[NSBundle mainBundle]` で参照できないため、file path から直接読み込み
     def get_data(path_str: str) -> NSData:
       full_path = upstream_resources_path(path_str).absolute()
       return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
@@ -646,6 +646,7 @@ class ButtonViewControllerConfigs:
     self.cartItemCount = 0 if self.cartItemCount > 0 else 12
 
     if (button := action.sender).isKindOfClass_(UIButton):
+      print('set')
       button.setNeedsUpdateConfiguration()
 
   # @available(iOS 15.0, *)
@@ -690,6 +691,7 @@ class ButtonViewControllerConfigs:
 
     button.changesSelectionAsPrimaryAction = True  # これにより、トグル動作が有効になります。
 
+    # このボタンに更新が必要な際、このハンドラが呼び出されます
     def configurationUpdateHandler(button_ptr: objc_id) -> None:
       if (strong_self := weak_self()) is None:
         return
@@ -716,7 +718,6 @@ class ButtonViewControllerConfigs:
       # Note: ボタンの周囲の余白を変更するには、`contentInsets` を設定します
       btn_obj.configuration = newConfig
 
-    # このボタンに更新が必要な際、このハンドラが呼び出されます
     button.configurationUpdateHandler = configurationUpdateHandler
 
   # MARK: - Button Actions
