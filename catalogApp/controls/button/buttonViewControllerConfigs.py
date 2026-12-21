@@ -17,6 +17,7 @@ from pyrubicon.objc import (
   objc_method,
 )  # api
 from pyrubicon.objc import objc_id, SEL  # runtime
+from pyrubicon.objc import CGPoint  # types  # use in Annotations
 from pyrubicon.objc.api import NSData
 
 from objc_frameworks.UIKit import (
@@ -67,6 +68,7 @@ UIImage = ObjCClass('UIImage')
 NSAttributedString = ObjCClass('NSAttributedString')
 UIImageSymbolConfiguration = ObjCClass('UIImageSymbolConfiguration')
 UIFont = ObjCClass('UIFont')
+UIToolTipConfiguration = ObjCClass('UIToolTipConfiguration')
 UIAction = ObjCClass('UIAction')
 UIButton = ObjCClass('UIButton')  # use in Annotations
 
@@ -477,17 +479,15 @@ class ButtonViewControllerConfigs:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
 
     # todo: / ** `[NSBundle mainBundle]` で参照できないため、file path から直接読み込み
+    def get_data(path_str: str) -> NSData:
+      full_path = upstream_resources_path(path_str).absolute()
+      return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
 
     displayScale = int(self.traitCollection.displayScale)
 
     normal_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background.imageset/stepper_and_segment_background_{displayScale}x.png'
     highlighted_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_highlighted.imageset/stepper_and_segment_background_highlighted_{displayScale}x.png'
     disabled_str = f'./UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/Assets.xcassets/background_disabled.imageset/stepper_and_segment_background_disabled_{displayScale}x.png'
-
-    def get_data(path_str: str) -> NSData:
-      full_path = upstream_resources_path(path_str).absolute()
-      return NSData.dataWithContentsOfURL_(nsurl(str(full_path)))
-
     # todo: ここまで ** /
 
     button.setBackgroundImage_forState_(
@@ -636,6 +636,16 @@ class ButtonViewControllerConfigs:
 
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
+  def toolTipInteraction_configurationAtPoint_(
+    self,
+    interaction,
+    point: CGPoint,
+  ) -> ObjCInstance:
+    # wip: toolTip 検証
+    resultString = f'{self.cartItemCount} items'
+    return UIToolTipConfiguration.configurationWithToolTip_(resultString)
+
+  # @available(iOS 15.0, *)
   @objc_method
   def addToCart_(self, action: ObjCInstance) -> None:
     self.cartItemCount = 0 if self.cartItemCount > 0 else 12
@@ -664,8 +674,8 @@ class ButtonViewControllerConfigs:
 
     button.toolTip = ''  # The value will be determined in its delegate. > 値はデリゲート内で決定されます。
 
-    # xxx: wip
-    # button.toolTipInteraction.delegate = self
+    # wip: toolTip 検証
+    #button.toolTipInteraction.delegate = self
 
     def actionHandler(action) -> None:
       if (strong_self := weak_self()) is None:

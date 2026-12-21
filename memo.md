@@ -8,6 +8,10 @@
 - block は、`self` 参照やhandler で期待する場合など、色々なパターンで考えられる
 
 
+## `toolTip` 検証
+
+どうやってやるかな
+
 # 📝 2026/12/19
 
 ## 過去の、`rbedge/enumerations.py` や`rbedge/globalVariables.py` 、`rbedge/functions.py`

@@ -37,11 +37,11 @@ from enum import Enum
 from pyrubicon.objc import (
   ObjCClass,
   ObjCInstance,
+  ObjCProtocol,
   objc_method,
   objc_property,
 )  # api
 from pyrubicon.objc import send_super, objc_id  # runtime
-
 from pyrubicon.objc import NSInteger  # types  # use in Annotations
 
 from objc_frameworks.Foundation import NSStringFromClass
@@ -79,6 +79,8 @@ is_available: bool = lambda majorVersion, minorVersion=0, patchVersion=0: NSProc
     patchVersion,
   ))
 
+UIToolTipInteractionDelegate = ObjCProtocol('UIToolTipInteractionDelegate')
+
 
 # 各ボタンのテーブルビューセルに対するセル識別子
 class ButtonKind(Enum):
@@ -106,7 +108,8 @@ class ButtonKind(Enum):
   buttonImageUpdateHandler = 'buttonImageUpdateHandler'
 
 
-@add_extension(ButtonViewControllerConfigs)
+@add_extension(ButtonViewControllerConfigs,
+               protocols=[UIToolTipInteractionDelegate])
 class ButtonViewController(BaseTableViewController):
 
   # MARK: - Properties
