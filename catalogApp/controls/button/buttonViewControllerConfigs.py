@@ -67,7 +67,6 @@ UIImage = ObjCClass('UIImage')
 NSAttributedString = ObjCClass('NSAttributedString')
 UIImageSymbolConfiguration = ObjCClass('UIImageSymbolConfiguration')
 UIFont = ObjCClass('UIFont')
-
 UIAction = ObjCClass('UIAction')
 UIButton = ObjCClass('UIButton')  # use in Annotations
 
@@ -642,11 +641,9 @@ class ButtonViewControllerConfigs:
   # MARK: - Add To Cart Button
   # @available(iOS 15.0, *)
   @objc_method
-  def addToCart_(self, action_ptr: objc_id) -> None:
-    action = ObjCInstance(action_ptr)
-
-    self.cartItemCount = 0 if self.cartItemCount.intValue > 0 else 12
+  def addToCart_(self, action: ObjCInstance) -> None:
     print(self.cartItemCount)
+    self.cartItemCount = 0 if self.cartItemCount > 0 else 12
 
     if (button := action.sender).isKindOfClass_(UIButton):
       button.setNeedsUpdateConfiguration()
@@ -672,16 +669,21 @@ class ButtonViewControllerConfigs:
     button.configuration = config
 
     button.toolTip = ''  # The value will be determined in its delegate. > 値はデリゲート内で決定されます。
+
     # xxx: wip
     # button.toolTipInteraction.delegate = self
+
+    def actionHandler(action) -> None:
+      if (strong_self := weak_self()) is None:
+        return
+      # todo: `self` (`@objc_method`) 経由なので、`lambda` で`ObjCInstance` へキャストしてから渡す
+      strong_self.addToCart_(ObjCInstance(action))
+
     button.addAction_forControlEvents_(
-      UIAction.actionWithHandler_(Block(
-        self.addToCart_,
-        None,
-        objc_id,
-      )),
+      UIAction.actionWithHandler_(Block(actionHandler, None, objc_id)),
       UIControlEvents.touchUpInside,
     )
+
     # このボタンにサブタイトルや大きなサイズを含めるには、動作スタイルを「.pad」に設定する必要があります
     if self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiom.mac:
       button.preferredBehavioralStyle = UIBehavioralStyle.pad
@@ -699,16 +701,23 @@ class ButtonViewControllerConfigs:
         # ボタンがクリックまたはタップされました
         newConfig.image = UIImage.systemImageNamed_(
           'cart.fill.badge.plus'
-        ) if strong_self.cartItemCount.intValue > 0 else UIImage.systemImageNamed_(
+        ) if strong_self.cartItemCount > 0 else UIImage.systemImageNamed_(
           'cart.badge.plus')
         # `UIKitCatalogCreatingAndCustomizingViewsAndControls/UIKitCatalog/UIKitCatalog/Base.lproj/Localizable.stringsdict` は一旦読まない
-        resultString = f'{strong_self.cartItemCount.intValue} items'
+        resultString = f'{strong_self.cartItemCount} items'
         newConfig.subtitle = resultString
       else:
         # ボタンがハイライト表示（押下）されたら、一時的な画像と字幕を表示します
-        pass
+        newConfig.image = UIImage.systemImageNamed_('cart.fill')
+        newConfig.subtitle = ''
 
-    # このボタンに更新が必要な際に、このハンドラが呼び出されます。
+      newConfig.imagePadding = 8  # アイコンとボタンのタイトルの間のスペースをもう少し広げてください
+      # Note: タイトルとサブタイトルの間の余白を変更するには、`titlePadding` を設定してください。
+      # Note: ボタンの周囲の余白を変更するには、`contentInsets` を設定します
+      btn_obj.configuration = newConfig
+
+    # このボタンに更新が必要な際、このハンドラが呼び出されます
+    button.configurationUpdateHandler = configurationUpdateHandler
 
   # MARK: - Button Actions
   @objc_method
@@ -718,3 +727,4 @@ class ButtonViewControllerConfigs:
   @objc_method
   def toggleButtonClicked_(self, sender) -> None:
     print(f'Toggle action:\n\t└ {sender}')
+
