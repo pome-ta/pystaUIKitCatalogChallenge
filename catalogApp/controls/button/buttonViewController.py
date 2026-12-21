@@ -320,6 +320,7 @@ class ButtonViewController(BaseTableViewController):
         ),
       ])
 
+    '''
     # todo: 簡易テスト
     self.testCells = [
       CaseElement.alloc().initWithTitle(
@@ -328,6 +329,7 @@ class ButtonViewController(BaseTableViewController):
         configHandlerName='configureAddToCartButton:',
       ),
     ]
+    '''
 
   @objc_method
   def viewWillAppear_(self, animated: bool) -> None:

@@ -118,13 +118,11 @@ class ButtonViewControllerConfigs:
   def configureStyleGrayButton_(self, button) -> None:
     # ここで特に設定すべきことはありません。すべてstoryboard で済んでいます
     config = UIButtonConfiguration.grayButtonConfiguration()
-    title = localizedString('Button')
-    config.title = title
     button.configuration = config
 
-    # todo: title を直接`config` で指定してみる
-    #state = UIControlState.normal
-    #button.setTitle_forState_(title, state)
+    title = localizedString('Button')
+    state = UIControlState.normal
+    button.setTitle_forState_(title, state)
 
     # xxx: `toolTip` 挙動未確認
     button.toolTip = localizedString('GrayStyleButtonToolTipTitle')
@@ -642,11 +640,8 @@ class ButtonViewControllerConfigs:
   # @available(iOS 15.0, *)
   @objc_method
   def addToCart_(self, action: ObjCInstance) -> None:
-    print(self.cartItemCount)
     self.cartItemCount = 0 if self.cartItemCount > 0 else 12
-
     if (button := action.sender).isKindOfClass_(UIButton):
-      print('set')
       button.setNeedsUpdateConfiguration()
 
   # @available(iOS 15.0, *)
