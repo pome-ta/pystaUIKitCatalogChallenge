@@ -30,7 +30,7 @@ def _setup(root_dir: _Path = ROOT_DIR) -> None:
 
   try:
     # `ObjCClass.auto_rename = True` `ObjCProtocol.auto_rename = True` 対応
-    import rbedge
+    import rbedge  # noqa: F401
   except ModuleNotFoundError as e:
     print(f'{e}')
 
